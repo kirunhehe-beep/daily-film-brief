@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="theme-color" content="#f1eee5">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" href="../film-ticket-192.png" type="image/png">
+<link rel="apple-touch-icon" href="../film-ticket-180.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../film-ticket-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="影视简报">
+<title>每日影视简报 · 2026-12-12</title>
+<style>
+  :root{
+    --paper:#f1eee5;
+    --deep:#e6e0d4;
+    --ink:#11110f;
+    --ink-2:#3f3d37;
+    --ink-3:#6f6c65;
+    --ink-4:#9a978f;
+    --line:rgba(17,17,15,.2);
+    --red:#e13d2f;
+    --blue:#2548d8;
+    --ok:#17694b;
+    --warn:#b26a00;
+    --hair:rgba(17,17,15,.2);
+    --maxw:560px;
+    --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;
+    background:var(--paper);
+    background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+    background-attachment:fixed;
+    min-height:100vh;
+  }
+  a{color:var(--ink);text-decoration:none}
+  img{display:block}
+  .app{max-width:var(--maxw);margin:0 auto;min-height:100vh;padding-bottom:72px;
+    border-left:1px solid var(--line);border-right:1px solid var(--line);
+    position:relative;isolation:isolate;overflow:hidden}
+
+  /* ============ 顶部栏：墨黑硬边 + 米白字 + 等宽小字 ============ */
+  .topbar{position:sticky;top:0;z-index:80;
+    padding:calc(env(safe-area-inset-top) + 10px) 0 0;
+    background:rgba(17,17,15,.94);
+    -webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);
+    border-bottom:1px solid var(--ink);color:var(--paper)}
+  .tb-top{display:flex;align-items:flex-start;justify-content:space-between;
+    padding:0 16px 9px;border-bottom:1px solid rgba(241,238,229,.18)}
+  .tb-brand{font-size:38px;line-height:.85;font-weight:950;letter-spacing:-.06em;color:var(--paper)}
+  .tb-brand span{color:var(--red);font-weight:950}
+  .tb-date{text-align:right;font:700 10px/1.5 var(--mono);color:rgba(241,238,229,.72);letter-spacing:.08em;padding-top:6px;line-height:1.5}
+  .mnav{display:flex;gap:0;overflow-x:auto;padding:0;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .mnav::-webkit-scrollbar{display:none}
+  .mnav a{flex:none;padding:12px 14px 11px;font:750 10.5px/1 var(--mono);letter-spacing:.04em;
+    color:rgba(241,238,229,.65);border-bottom:2px solid transparent;white-space:nowrap}
+  .mnav a.on{color:var(--paper);border-bottom-color:var(--red)}
+
+  /* ============ 系统状态（kicker 红标 + 等宽小字） ============ */
+  .status{padding:22px 18px 14px;position:relative}
+  .st-line{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:9px}
+  .st-kicker{display:inline-block;padding:5px 8px 4px;color:var(--paper);background:var(--red);
+    font:800 10.5px/1 var(--mono);letter-spacing:.08em;transform:rotate(-1.5deg);margin-bottom:5px}
+  .st-date{font-size:32px;font-size:clamp(30px,9vw,40px);line-height:1;letter-spacing:-.04em;font-weight:930;flex:1 0 100%}
+  .st-dot{color:var(--ink-4);font-weight:600}
+  .st-upd,.st-new{font:700 11px/1 var(--mono);color:var(--ink-3);letter-spacing:.04em}
+  .st-new em{font-style:normal;color:var(--red);font-weight:800}
+  .st-sub2{margin-top:9px;font:650 10.5px/1.55 var(--mono);color:var(--ink-3);letter-spacing:.06em;
+    padding-top:8px;border-top:1px solid var(--line)}
+  .deck{max-width:92%;margin:11px 0 0;font-size:13.5px;line-height:1.72;font-weight:600;color:var(--ink-3)}
+  .deck b{color:var(--ink);font-weight:800}
+
+  /* ============ 市场区（墨黑 section 头，奇墨偶蓝） ============ */
+  .market{padding:0;margin-top:18px;scroll-margin-top:96px}
+  .market .mk-head{min-height:96px;padding:18px 18px 16px;display:grid;
+    grid-template-columns:54px 1fr auto;align-items:end;gap:9px;
+    background:var(--ink);color:var(--paper);border-bottom:1px solid var(--ink);
+    border-top:7px solid var(--ink)}
+  .market:nth-of-type(even) .mk-head{background:var(--blue)}
+  .mk-head .bar{display:none}
+  .mk-head h2{font-size:26px;line-height:1;font-weight:930;letter-spacing:-.04em;color:var(--paper)}
+  .mk-head .en{font:700 9.5px/1.55 var(--mono);color:rgba(241,238,229,.7);letter-spacing:.1em}
+  .mk-head .n{font:700 10px/1 var(--mono);color:rgba(241,238,229,.85);
+    border:1px solid rgba(241,238,229,.45);padding:4px 8px;align-self:end}
+  .feed{background:rgba(255,255,255,.5);border-bottom:1px solid var(--ink)}
+  .feed > .row-media{margin:0}
+  .mk-empty{padding:20px 16px;font:650 11px/1.7 var(--mono);color:var(--ink-3);text-align:center;letter-spacing:.04em;
+    background:rgba(255,255,255,.5);border-bottom:1px solid var(--ink)}
+  .mk-empty strong{display:block;font:800 12px/1.5 var(--sans);color:var(--ink-2);letter-spacing:.01em}
+  .mk-empty span{display:block;margin-top:3px;font:600 10px/1.5 var(--mono);color:var(--ink-3)}
+  .feed-keep-label{padding:8px 16px 7px;background:var(--deep);color:var(--paper);font:800 9.5px/1 var(--mono);letter-spacing:.08em}
+
+  /* ============ 普通条目：硬边方角 ============ */
+  .row{border-bottom:1px solid var(--ink)}
+  .row:last-child{border-bottom:1px solid var(--ink)}
+  .row > summary{list-style:none;cursor:pointer;padding:14px 16px 15px;position:relative;display:block}
+  .row > summary::-webkit-details-marker{display:none}
+  .r-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-right:24px}
+  .r-time{font:700 10.5px/1 var(--mono);color:var(--ink-3);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+  .r-kind{font:800 10px/1 var(--mono);letter-spacing:.06em;color:var(--paper);background:var(--ink);
+    padding:4px 7px 3px}
+  .r-new{font:800 10px/1 var(--mono);letter-spacing:.06em;color:var(--red);
+    background:transparent;border:1px solid var(--red);padding:3px 6px 2px;
+    font-variant-numeric:tabular-nums}
+  .r-cred{margin-left:auto;flex:none;font:700 10px/1 var(--mono);letter-spacing:.04em;
+    padding:4px 7px 3px}
+  .r-cred.ok{color:var(--ok);border:1px solid var(--ok)}
+  .r-cred.pending{color:var(--red);border:1px solid var(--red)}
+  .chev{position:absolute;right:13px;top:15px;width:15px;height:15px;color:var(--ink);
+    transition:transform .22s ease}
+  details[open] > summary .chev{transform:rotate(180deg)}
+  .r-title{font-size:22px;line-height:1.18;letter-spacing:-.035em;font-weight:850;
+    margin-top:8px;color:var(--ink)}
+  .r-lead{font-size:13.2px;color:var(--ink-2);margin-top:5px;line-height:1.55}
+  .r-src{margin-top:8px;display:inline-flex;align-items:center;gap:6px;font:700 10.5px/1.55 var(--mono);
+    color:var(--ink-3);letter-spacing:.04em}
+  .r-src .dot{width:5px;height:5px;background:var(--ink);flex:none}
+  .r-src.pending .dot{background:var(--red)}
+
+  /* ============ 物料条目：硬边白卡（杂志海报） ============ */
+  .row-media{margin:0;border-bottom:1px solid var(--ink);background:rgba(255,255,255,.65)}
+  .row-media > summary{padding:14px 16px 14px}
+  .row-media .chev{right:13px}
+  .r-media-body{display:flex;gap:13px;margin-top:10px;align-items:flex-start}
+  .r-thumb{width:84px;height:126px;aspect-ratio:2/3;object-fit:cover;flex:0 0 auto;
+    border:1px solid var(--ink);background:var(--deep)}
+  .r-media-txt{min-width:0;flex:1}
+  .r-media-txt .r-title{margin-top:0}
+  .r-mat{margin-top:10px;display:inline-flex;align-items:center;gap:5px;
+    font:800 10px/1 var(--mono);letter-spacing:.06em;color:var(--paper);background:var(--ink);
+    padding:4px 7px 3px}
+
+  /* ============ 详情区 ============ */
+  .r-det{padding:0 16px 16px}
+  .row-media .r-det{padding:0 16px 14px}
+  .r-det .d-desc{font-size:13.4px;line-height:1.62;color:var(--ink);
+    padding:11px 0 0;border-top:1px solid var(--ink);margin-top:11px}
+  .r-det > *:first-child{border-top:none;margin-top:0;padding-top:0}
+
+  .filing-block{margin-top:12px;border:1px solid var(--ink);background:var(--paper);padding:11px 12px}
+  .filing-block .vp-h{font:800 9.5px/1 var(--mono);color:var(--ink);letter-spacing:.12em;margin-bottom:8px}
+  .filing-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .filing-table{width:100%;min-width:760px;border-collapse:collapse;font-size:11.5px;line-height:1.45}
+  .filing-table th,.filing-table td{padding:7px 8px;text-align:left;vertical-align:top;border:1px solid var(--ink)}
+  .filing-table th{background:var(--ink);color:var(--paper);font:800 9.5px/1.2 var(--mono);letter-spacing:.05em}
+  .filing-table td:first-child{font-weight:800;min-width:96px}
+  .filing-table td:nth-child(3){font-family:var(--mono);white-space:nowrap}
+  .filing-block .vp-note{font-size:10.8px;color:var(--ink-3);margin-top:8px;line-height:1.55;font-family:var(--mono)}
+
+  /* 播放器：B 站分端（默认安全态：隐藏 iframe / 显示跳转入口，墨黑硬边） */
+  .v-wrap{margin-top:11px;border:1px solid var(--ink);background:var(--ink);overflow:hidden}
+  .v-wrap video{width:100%;display:block;background:#000;max-height:54vw}
+  .v-wrap .bili-embed{display:none;width:100%;aspect-ratio:16/9;border:0;background:#000}
+  .bili-jump{display:flex;align-items:center;gap:11px;padding:14px;color:var(--paper);text-decoration:none;
+    background:rgba(241,238,229,.06);min-height:54px}
+  .bili-jump .bj-ico{width:30px;height:30px;background:var(--red);display:flex;align-items:center;
+    justify-content:center;font-size:11px;flex:none;color:var(--paper);font-weight:800;font-family:var(--mono)}
+  .bili-jump .bj-t{font:800 13px/1.2 var(--ink);color:var(--paper);display:block;letter-spacing:-.01em}
+  .bili-jump .bj-s{font:650 10.5px/1.4 var(--mono);color:rgba(241,238,229,.7);display:block;margin-top:3px;letter-spacing:.04em}
+  .v-src{margin-top:7px;font:650 10.8px/1.55 var(--mono);color:var(--ink-3);letter-spacing:.04em}
+  .v-src a{color:var(--ink);text-decoration:underline}
+  .v-fallback{padding:14px;font:650 12.5px/1.55 var(--mono);color:var(--paper);text-align:center;background:var(--ink)}
+  .v-fallback a{color:var(--red);text-decoration:underline}
+  @media (min-width:821px){
+    .v-wrap .bili-embed{display:block}
+    .bili-jump{display:none}
+    .v-wrap video{max-height:none}
+  }
+
+  .synopsis{margin-top:12px;background:var(--paper);border:1px dashed var(--ink);padding:11px 12px}
+  .synopsis .syn-k{display:block;font:800 9.5px/1 var(--mono);color:var(--red);
+    letter-spacing:.12em;margin-bottom:5px}
+  .synopsis p{font-size:12.8px;line-height:1.62;color:var(--ink-2)}
+
+  .credits{margin-top:12px}
+  .credits .cr-row{display:flex;gap:11px;padding:6px 0;border-top:1px solid var(--ink);font-size:12.5px}
+  .credits .cr-row:first-child{border-top:1px solid var(--ink)}
+  .credits .cr-k{flex:none;width:54px;color:var(--ink-3);font:800 9.5px/1 var(--mono);
+    letter-spacing:.08em;padding-top:2px}
+  .credits .cr-v{color:var(--ink-2);line-height:1.55;min-width:0}
+  .credits .cr-v b{color:var(--ink);font-weight:700}
+
+  .vpanel{margin-top:12px;background:var(--paper);border:1px solid var(--ok);padding:11px 12px}
+  .vpanel.pending{border-color:var(--red);background:rgba(225,61,47,.04)}
+  .vpanel .vp-h{font:800 9.5px/1 var(--mono);color:var(--ok);letter-spacing:.12em;margin-bottom:6px}
+  .vpanel.pending .vp-h{color:var(--red)}
+  .vpanel .vp-row{font-size:12.4px;color:var(--ink-2);display:flex;gap:6px;align-items:baseline;
+    line-height:1.55}
+  .vpanel .vp-row .vpdot{color:var(--ok);font-weight:800;font-family:var(--mono)}
+  .vpanel.pending .vp-row .vpdot{color:var(--red)}
+  .vpanel .vp-note{font-size:11.6px;color:var(--ink-3);margin-top:6px;line-height:1.55;
+    font-family:var(--mono);letter-spacing:.02em}
+  .vpanel .src{display:inline-block;margin-top:9px;font:800 10.5px/1 var(--mono);
+    color:var(--paper);background:var(--ink);padding:5px 9px 4px;letter-spacing:.06em}
+
+  .srcbox{margin-top:12px;border-top:1px solid var(--ink);padding-top:10px}
+  .srcbox .sb-h{font:800 9.5px/1 var(--mono);color:var(--ink-3);letter-spacing:.12em;margin-bottom:7px}
+  .srcbox .sb-list{display:flex;flex-direction:column;gap:5px}
+  .srcbox .sb-i{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink);
+    background:var(--paper);border:1px solid var(--ink);padding:7px 10px;min-width:0}
+  .srcbox .sb-i.sb-main{background:var(--deep)}
+  .srcbox .sb-b{flex:none;font:800 9px/1 var(--mono);color:var(--paper);background:var(--ink);
+    padding:4px 6px 3px;letter-spacing:.06em}
+  .srcbox .sb-a{margin-left:auto;flex:none;color:var(--ink-3);font-size:12px}
+
+  .arch-link{margin:22px 0 0;padding:18px 18px;background:var(--ink);color:var(--paper);
+    border:1px solid var(--ink);display:flex;align-items:center;gap:12px;text-decoration:none}
+  .arch-link .al-t{font-size:18px;font-weight:850;letter-spacing:-.03em}
+  .arch-link .al-s{font:650 10.5px/1.5 var(--mono);color:rgba(241,238,229,.7);margin-top:3px;letter-spacing:.04em}
+  .arch-link .al-go{margin-left:auto;color:var(--red);font-size:22px;flex:none;font-weight:800}
+
+  .foot{padding:24px 18px 0;font:650 10.5px/1.7 var(--mono);color:var(--ink-3);letter-spacing:.04em;
+    text-align:center;border-top:1px solid var(--ink);margin-top:22px}
+
+  /* 延续标签（黑底白字 kicker 风格） */
+  .cont-lbl{display:inline-block;margin:8px 0 3px;font:800 9.5px/1 var(--mono);color:var(--paper);
+    background:var(--ink);padding:4px 7px 3px;letter-spacing:.08em}
+
+  /* 响应式：桌面端加杂志投影 + 米灰底 */
+  @media (min-width:700px){
+    body{padding:28px 0;background:#d8d4ca}
+    .app{box-shadow:0 22px 70px rgba(17,17,15,.2)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*:before,*:after{animation:none!important;transition:none!important}
+  }
+
+
+/* 杂志 kicker（红标，沿用 contest SCREEN） */
+.kicker{display:inline-block;padding:5px 9px 4px;color:var(--paper);background:var(--red);font:800 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;transform:rotate(-2deg);margin:0 0 11px}
+/* 杂志 colophon（深色页脚，沿用 contest SCREEN） */
+.colophon{padding:40px 18px 36px;padding-bottom:calc(36px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));background:var(--ink);color:var(--paper)}
+.colophon .end{font-size:72px;line-height:.78;font-weight:950;letter-spacing:-.08em}
+.colophon h2{margin:22px 0 10px;font-size:28px;line-height:1.06;letter-spacing:-.05em;font-weight:900}
+.colophon p{margin:0;color:rgba(241,238,229,.72);font-size:12px;line-height:1.75}
+.colophon .cmeta{margin-top:26px;padding-top:12px;border-top:1px solid rgba(241,238,229,.35);font:650 10px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;color:rgba(241,238,229,.78)}
+
+  /* ============ 杂志封面 hero（同步 contest SCREEN 的 .cover） ============ */
+  .cover{position:relative;isolation:isolate;min-height:86svh;padding:18px 18px 26px;
+    padding-top:calc(18px + env(safe-area-inset-top,0px));
+    display:grid;grid-template-rows:auto 1fr auto;
+    border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  .cover:before{content:"";position:absolute;z-index:-1;width:38%;height:50%;right:-13%;top:22%;
+    background:var(--blue);transform:rotate(7deg)}
+  .cover:after{content:"";position:absolute;z-index:-1;top:0;right:0;bottom:0;left:0;opacity:.15;
+    pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+  .cover .mast{display:flex;align-items:flex-start;justify-content:space-between;
+    border-top:7px solid var(--ink);padding-top:8px}
+  .cover .brand{font-size:clamp(48px,16vw,88px);line-height:.8;font-weight:950;letter-spacing:-.085em}
+  .cover .brand span{color:var(--red)}
+  .cover .edition{text-align:right;font:700 10px/1.45 var(--mono);letter-spacing:.08em;color:var(--ink-2)}
+  .cover .center{align-self:center;padding:28px 0}
+  .cover h1{max-width:80%;margin:16px 0 14px;font-size:clamp(34px,9.5vw,52px);line-height:.98;
+    letter-spacing:-.06em;font-weight:930}
+  .cover .deck{max-width:78%;margin:0;font-size:15px;line-height:1.65;font-weight:650;color:var(--ink-2)}
+  .cover .deck b{color:var(--ink);font-weight:800}
+  .cover-bottom{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;margin-top:8px}
+  .cover-meta{border-top:1px solid var(--ink);padding-top:8px;font:650 11px/1.65 var(--mono);
+    color:var(--ink-2);letter-spacing:.04em}
+  .cover-meta b{color:var(--ink);font-weight:800}
+  .cover .actions{display:grid;gap:8px}
+  .cover .primary,.cover .secondary{display:flex;align-items:center;justify-content:center;
+    min-height:48px;border:1px solid var(--ink);padding:0 14px;font:800 12px/1 var(--mono);
+    letter-spacing:.04em;color:var(--ink);background:transparent}
+  .cover .primary{background:var(--ink);color:var(--paper)}
+  .cover .primary:active{transform:translateY(1px)}
+  @media(min-width:700px){.cover{min-height:760px}}
+
+  /* ============ 阅读进度条（同步 contest SCREEN 的 .bar/.fill） ============ */
+  .rprog{position:absolute;top:0;left:0;right:0;height:3px;background:var(--deep);z-index:90}
+  .rprog-fill{height:100%;width:0;background:var(--red);transition:width .12s linear}
+</style>
+<style>.cont-lbl{display:inline-block;margin:8px 0 3px;font:800 9.5px/1 var(--mono);color:var(--paper);background:var(--ink);padding:4px 7px 3px;letter-spacing:.08em}</style>
+<style>
+.source-pool{margin:28px 18px;border:1px solid var(--line);background:var(--paper)}
+.source-pool>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:18px;font-weight:850}
+.source-pool>summary::-webkit-details-marker{display:none}
+.source-pool>summary b{font:750 11px var(--mono);white-space:nowrap;color:var(--ink-2)}
+.source-pool>p{margin:0;padding:0 18px 16px;color:var(--ink-2);font-size:12px;line-height:1.6}
+.source-pool ul{list-style:none;margin:0;padding:0 18px 18px}
+.source-pool li{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:5px;font-size:12px;line-height:1.5}
+.source-pool li strong{font-weight:750}.source-pool li span{color:var(--ink-2);font-size:11px}
+.source-pool li div{display:flex;gap:10px;flex-wrap:wrap}.source-pool li a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar"><a href="../archive.html" aria-label="返回历史归档" style="display:inline-flex;align-items:center;min-height:36px;margin:0 16px 2px;color:var(--paper);font:800 11px/1 var(--mono);letter-spacing:.05em">← 历史归档</a>
+  <div class="tb-top">
+    <div class="tb-brand">影视<span>简报</span></div>
+    <div class="tb-date">2026-12-12 · 周六</div>
+  </div>
+  <nav class="mnav" id="mnav">
+<a href="#m-cn">中国内地</a><a href="#m-hmt">中国港澳台</a><a href="#m-intl">海外</a><a href="#m-obs">行业观察</a>
+  </nav>
+</header>
+<section class="status" aria-label="系统状态">
+  <div class="st-line">
+    <span class="st-date">2026 年 12 月 12 日</span>
+    <span class="st-dot">·</span>
+    <span class="st-upd">最近采集 12/12 10:10</span>
+    <span class="st-dot">·</span>
+    <span class="st-new">今日提要 <em>27</em> 组 · 原始线索 70 条</span>
+  </div>
+  <div class="st-sub2">本轮接通 21/22 个采集入口 · 部分来源采集受限</div>
+</section>
+<section id="m-cn" class="market" aria-label="中国内地">
+<div class="mk-head"><span class="bar"></span><h2>中国内地</h2><span class="en">MAINLAND</span><span class="n">5</span></div>
+<div class="feed"><details class="row row-media" data-cred="pending"><summary><div class="r-line"><span class="r-time">12/12 09:29</span><span class="r-kind">院线电影 · 电影动态</span><span class="r-cred pending">媒体报道 · 1 条原文</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="r-media-body"><img class="r-thumb" src="https://p0.pipi.cn/mediaplus/friday_image_fe/e42958145c277ea21909c3ba7c40277833def.jpg?imageMogr2/quality/80" alt="《疯草漫过围墙》主题曲片花亮相第十一届世界潮商大会" loading="lazy" referrerpolicy="no-referrer"><div class="r-media-txt"><div class="r-title">《疯草漫过围墙》主题曲片花亮相第十一届世界潮商大会</div><div class="r-lead">—— 主题曲《天顶一粒星》片花在金边首映,一部 “潮汕文化百科全书” 式的院线电影唤起海内外潮人的乡愁 12 月 2 日,第十一届世界潮商大会欢迎晚宴在柬埔寨金边举行</div><div class="r-src"><span class="dot"></span>来源 · 猫眼电影 · 影视快讯</div></div></div><div class="r-mat">含来源图片 / 信源</div></summary><div class="r-det"><p class="d-desc">—— 主题曲《天顶一粒星》片花在金边首映,一部 “潮汕文化百科全书” 式的院线电影唤起海内外潮人的乡愁 12 月 2 日,第十一届世界潮商大会欢迎晚宴在柬埔寨金边举行</p><figure class="source-media"><a href="https://i.maoyan.com/asgard/information/21165285?_v_=yes" target="_blank" rel="noopener"><img src="https://p0.pipi.cn/mediaplus/friday_image_fe/e42958145c277ea21909c3ba7c40277833def.jpg?imageMogr2/quality/80" alt="《疯草漫过围墙》主题曲片花亮相第十一届世界潮商大会" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>来源图片 · 点击查看原始报道</figcaption></figure><div class="media-empty"><strong>预告片暂未收录</strong><span>只有找到可追溯的官方或平台视频时才会加入播放器。</span></div><div class="vpanel pending"><div class="vp-h">来源说明</div><div class="vp-row pending"><span class="vpdot">?</span>当前为单一媒体线索，标题、摘要和发布时间均来自原始报道，尚未升级为已确认事实。</div><div class="vp-note">来源标注：媒体报道。收录不等于事实确认。</div></div><div class="srcbox"><div class="sb-h">原始信源</div><div class="sb-list"><a class="sb-i sb-main" href="https://i.maoyan.com/asgard/information/21165285?_v_=yes" target="_blank" rel="noopener"><span class="sb-b">猫眼电影 · 影视快讯</span><span class="sb-name">猫眼电影 · 影视快讯</span><span class="sb-a">&#8599;</span></a></div></div></div></details><details class="row row-media" data-cred="pending"><summary><div class="r-line"><span class="r-time">12/12 09:48</span><span class="r-kind">院线电影 · 影视动态</span><span class="r-cred pending">社媒线索 · 2 条原文</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="r-media-body"><span class="poster-placeholder" aria-label="暂无来源图片">FILM</span><div class="r-media-txt"><div class="r-title">2026贺岁档总票房破6亿</div><div class="r-src"><span class="dot"></span>来源 · 淘票票 · 官方账号公开发布 / 灯塔专业版 · 官方账号公开发布</div></div></div><div class="r-mat">查看原始信源</div></summary><div class="r-det"><div class="media-empty"><strong>预告片暂未收录</strong><span>只有找到可追溯的官方或平台视频时才会加入播放器。</span></div><div class="vpanel pending"><div class="vp-h">来源说明</div><div class="vp-row pending"><span class="vpdot">i</span>来自微博原帖，保留账号与发布时间；账号认证或转发数量不代表内容已核实。 当前正文可能被平台截断，请查看原帖全文。</div><div class="vp-note">来源标注：社媒线索。收录不等于事实确认。</div></div><div class="srcbox"><div class="sb-h">原始信源</div><div class="sb-list"><a class="sb-i sb-main" href="https://www.sina.cn/news/detail/5375238170739214.html" target="_blank" rel="noopener"><span class="sb-b">淘票票 · 官方账号公开发布</span><span class="sb-name">淘票票 · 官方账号公开发布</span><span class="sb-a">&#8599;</span></a><a class="sb-i sb-main" href="https://www.sina.cn/news/detail/5375239846365578.html" target="_blank" rel="noopener"><span class="sb-b">灯塔专业版 · 官方账号公开发布</span><span class="sb-name">灯塔专业版 · 官方账号公开发布</span><span class="sb-a">&#8599;</span></a></div></div></div></details><details class="row row-media" data-cred="pending"><summary><div class="r-line"><span class="r-time">12/12 10:00</span><span class="r-kind">电影·渠道待确认 · 影视动态</span><span class="r-cred pending">社媒线索 · 1 条原文</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="r-media-body"><span class="poster-placeholder" aria-label="暂无来源图片">FILM</span><div class="r-media-txt"><div class="r-title">电影偷偷藏不住今日上映</div><div class="r-src"><span class="dot"></span>来源 · 淘票票 · 官方账号公开发布</div></div></div><div class="r-mat">查看原始信源</div></summary><div class="r-det"><div class="media-empty"><strong>预告片暂未收录</strong><span>只有找到可追溯的官方或平台视频时才会加入播放器。</span></div><div class="vpanel pending"><div class="vp-h">来源说明</div><div class="vp-row pending"><span class="vpdot">i</span>来自微博原帖，保留账号与发布时间；账号认证或转发数量不代表内容已核实。 当前正文可能被平台截断，请查看原帖全文。</div><div class="vp-note">来源标注：社媒线索。收录不等于事实确认。</div></div><div class="srcbox"><div class="sb-h">原始信源</div><div class="sb-list"><a class="sb-i sb-main" href="https://www.sina.cn/news/detail/5375241082635008.html" target="_blank" rel="noopener"><span class="sb-b">淘票票 · 官方账号公开发布</span><span class="sb-name">淘票票 · 官方账号公开发布</span><span class="sb-a">&#8599;</span></a></div></div></div></details><details class="row row-media" data-cred="pending"><summary><div class="r-line"><span class="r-time">12/12 08:23</span><span class="r-kind">电影·渠道待确认 · 影视人物动态</span><span class="r-cred pending">媒体报道 · 1 条原文</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="r-media-body"><span class="poster-placeholder" aria-label="暂无来源图片">FILM</span><div class="r-media-txt"><div class="r-title">帕特里克威尔逊加盟温子仁犯罪片 与基努里维斯马东锡同台</div><div class="r-lead">派拉蒙翻拍二〇一九年韩国犯罪片《黑帮、警察、魔鬼》,温子仁执导,威尔逊洽谈加盟,与里维斯、马东锡同台</div><div class="r-src"><span class="dot"></span>来源 · 电影界 · 影人影事（影视筛选）</div></div></div><div class="r-mat">查看原始信源</div></summary><div class="r-det"><p class="d-desc">派拉蒙翻拍二〇一九年韩国犯罪片《黑帮、警察、魔鬼》,温子仁执导,威尔逊洽谈加盟,与里维斯、马东锡同台</p><div class="media-empty"><strong>预告片暂未收录</strong><span>只有找到可追溯的官方或平台视频时才会加入播放器。</span></div><div class="vpanel pending"><div class="vp-h">来源说明</div><div class="vp-row pending"><span class="vpdot">?</span>当前为单一媒体线索，标题、摘要和发布时间均来自原始报道，尚未升级为已确认事实。</div><div class="vp-note">来源标注：媒体报道。收录不等于事实确认。</div></div><div class="srcbox"><div class="sb-h">原始信源</div><div class="sb-list"><a class="sb-i sb-main" href="https://www.dianyingjie.com.cn/2026/1212/415873.shtml" target="_blank" rel="noopener"><span class="sb-b">电影界 · 影人影事（影视筛选）</span><span class="sb-name">电影界 · 影人影事（影视筛选）</span><span class="sb-a">&#8599;</span></a></div></div></div></details><details class="row row-media" data-cred="pending"><summary><div class="r-line"><span class="r-time">12/12 09:22</span><span class="r-kind">剧集 · 影视人物动态</span><span class="r-cred pending">媒体报道 · 1 条原文</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="r-media-body"><span class="poster-placeholder" aria-label="暂无来源图片">FILM</span><div class="r-media-txt"><div class="r-title">剧集《激烈对决》衍生圣诞片启动 原班人马回归多伦多取景</div><div class="r-lead">影片多伦多汉密尔顿取景,计划二〇二七年院线上映,改编自里德番外小说</div><div class="r-src"><span class="dot"></span>来源 · 电影界 · 影人影事（影视筛选）</div></div></div><div class="r-mat">查看原始信源</div></summary><div class="r-det"><p class="d-desc">影片多伦多汉密尔顿取景,计划二〇二七年院线上映,改编自里德番外小说</p><div class="media-empty"><strong>预告片暂未收录</strong><span>只有找到可追溯的官方或平台视频时才会加入播放器。</span></div><div class="vpanel pending"><div class="vp-h">来源说明</div><div class="vp-row pending"><span class="vpdot">?</span>当前为单一媒体线索，标题、摘要和发布时间均来自原始报道，尚未升级为已确认事实。</div><div class="vp-note">来源标注：媒体报道。收录不等于事实确认。</div></div><div class="srcbox"><div class="sb-h">原始信源</div><div class="sb-list"><a class="sb-i sb-main" href="https://www.dianyingjie.com.cn/2026/1212/415883.shtml" target="_blank" rel="noopener"><span class="sb-b">电影界 · 影人影事（影视筛选）</span><span class="sb-name">电影界 · 影人影事（影视筛选）</span><span class="sb-a">&#8599;</span></a></div></div></div></details></div></section>
+<section id="m-hmt" class="market" aria-label="中国港澳台">
+<div class="mk-head"><span class="bar"></span><h2>中国港澳台</h2><span class="en">HK / MACAU / TAIWAN</span><span class="n">0</span></div>
+<div class="feed"><div class="mk-empty"><strong>暂未收录今天的中国港澳台消息</strong><span>部分来源尚未接通或采集受限，已接通的来源仍会更新。</span></div></div></section>
+<section id="m-intl" class="market" aria-label="海外">
+<div class="mk-head"><span class="bar"></span><h2>海外</h2><span class="en">INTERNATIONAL</span><span class="n">22</span></div>
+<div class="feed"><details class="row row-media" data-cred="pending"><summary><div class="r-line"><span class="r-time">12/12 09:22</span><span class="r-kind">院线电影 · 海外电影动态</span><span class="r-cred pending">媒体报道 · 1 条原文</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="r-media-body"><span class="poster-placeholder" aria-label="暂无来源图片">FILM</span><div class="r-media-txt"><div class="r-title">黑帮动作片雪景歌舞杀青 巴拉克里希纳圣诞档二十五日上映</div><div class="r-lead">影片定档十二月二十五日圣诞假期公映,剧组转入后期与宣传准备</div><div class="r-src"><span class="dot"></span>来源 · 电影界 · 国际电影界</div></div></div><div class="r-mat">查看原始信源</div></summary><div class="r-det"><p class="d-desc">影片定档十二月二十五日圣诞假期公映,剧组转入后期与宣传准备</p><div class="media-empty"><strong>预告片暂未收录</strong><span>只有找到可追溯的官方或平台视频时才会加入播放器。</span></div><div class="vpanel pending"><div class="vp-h">来源说明</div><div class="vp-row pending"><span class="vpdot">?</span>当前为单一媒体线索，标题、摘要和发布时间均来自原始报道，尚未升级为已确认事实。</div><div class="vp-note">来源标注：媒体报道。收录不等于事实确认。</div></div><div class="srcbox"><div class="sb-h">原始信源</div><div class="sb-list"><a class="sb-i sb-main" href="https://www.dianyingjie.com.cn/2026/1212/415878.shtml" target="_blank" rel="noopener"><span class="sb-b">电影界 · 国际电影界</span><span class="sb-name">电影界 · 国际电影界</span><span class="sb-a">&#8599;</span></a></div></div></div></details><details class="row row-media" data-cred="pending"><summary><div class="r-line"><span class="r-time">12/12 06:25</span><span class="r-kind">院线电影 · 海外电影动态</span><span class="r-cred pending">媒体报道 · 1 条原文</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="r-media-body"><span class="poster-placeholder" aria-label="暂无来源图片">FILM</span><div class="r-media-txt"><div class="r-title">泰卢固喜剧片杀青定档明年一月 沙尔瓦南出演初级科学家</div><div class="r-lead">一部泰卢固语喜剧片已完成对白部分拍摄,沙尔瓦南领衔,斯里努·维特拉执导,定档二〇二七年一月十四日全球公映,瞄准桑格拉提节庆档期</div><div class="r-src"><span class="dot"></span>来源 · 电影界 · 国际电影界</div></div></div><div class="r-mat">查看原始信源</div></summary><div class="r-det"><p class="d-desc">一部泰卢固语喜剧片已完成对白部分拍摄,沙尔瓦南领衔,斯里努·维特拉执导,定档二〇二七年一月十四日全球公映,瞄准桑格拉提节庆档期</p><div class="media-empty"><strong>预告片暂未收录</strong><span>只有找到可追溯的官方或平台视频时才会加入播放器。</span></div><div class="vpanel pending"><div class="vp-h">来源说明</div><div class="vp-row pending"><span class="vpdot">?</span>当前为单一媒体线索，标题、摘要和发布时间均来自原始报道，尚未升级为已确认事实。</div><div class="vp-note">来源标注：媒体报道。收录不等于事实确认。</div></div><div class="srcbox"><div class="sb-h">原始信源</div><div class="sb-list"><a class="sb-i sb-main" href="https://www.dianyingjie.com.cn/2026/1212/415849.shtml" target="_blank" rel="noopener"><span class="sb-b">电影界 · 国际电影界</span><span class="sb-name">电影界 · 国际电影界</span><span class="sb-a">&#8599;</span></a></div></div></div></details><details class="row row-media" data-cred="pending"><summary><div class="r-line"><span class="r-time">12/12 09:22</span><span class="r-kind">电影·渠道待确认 · 海外电影动态</span><span class="r-cred pending">媒体报道 · 1 条原文</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="r-media-body"><span class="poster-placeholder" aria-label="暂无来源图片">FILM</span><div class="r-media-txt"><div class="r-title">南印度年代动作片收尾日程 维杰德韦拉康达凯尔蒂苏雷什拍高潮</div><div class="r-lead">影片背景设在一九八〇年代东戈达瓦里县,将以五种语言公映,剧组正为高潮与动作戏搭景,后续段落随即开机</div><div class="r-src"><span class="dot"></span>来源 · 电影界 · 国际电影界</div></div></div><div class="r-mat">查看原始信源</div></summary><div class="r-det"><p class="d-desc">影片背景设在一九八〇年代东戈达瓦里县,将以五种语言公映,剧组正为高潮与动作戏搭景,后续段落随即开机</p><div class="media-empty"><strong>预告片暂未收录</strong><span>只有找到可追溯的官方或平台视频时才会加入播放器。</span></div><div class="vpanel pending"><div class="vp-h">来源说明</div><div class="vp-row pending"><span class="vpdot">?</span>当前为单一媒体线索，标题、摘要和发布时间均来自原始报道，尚未升级为已确认事实。</div><div class="vp-note">来源标注：媒体报道。收录不等于事实确认。</div></div><div class="srcbox"><div class="sb-h">原始信源</div><div class="sb-list"><a class="sb-i sb-main" href="https://www.dianyingjie.com.cn/2026/1212/415877.shtml" target="_blank" rel="noopener"><span class="sb-b">电影界 · 国际电影界</span><span class="sb-name">电影界 · 国际电影界</span><span class="sb-a">&#8599;</span></a></div></div></div></details><details class="row row-media" data-cred="pending"><summary><div class="r-line"><span class="r-time">12/12 08:30</span><span class="r-kind">电影·渠道待确认 · 电影动态 · 机器翻译</span><span class="r-cred pending">媒体报道 · 1 条原文</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="r-media-body"><img class="r-thumb" src="https://deadline.com/wp-content/uploads/2024/03/GettyImages-2999808.jpg" alt="When Academy 选员获得本年度首次奥斯卡投票选票,及‘我扮演 Irwin’中 P.J. Byrne 与真正的《洛基》制片人对话 - 季…" loading="lazy" referrerpolicy="no-referrer"><div class="r-media-txt"><div class="r-title">When Academy 选员获得本年度首次奥斯卡投票选票,及‘我扮演 Irwin’中 P.J. Byrne 与真正的《洛基》制片人对话 - 季…</div><div class="r-lead">有一位资深颁奖季公关人员在金球奖提名名单公布后(名单中有26个提名)告诉我:“这确实是欧洲奖项的西部</div><div class="r-src"><span class="dot"></span>来源 · Deadline · Film</div></div></div><div class="r-mat">含来源图片 / 信源</div></summary><div class="r-det"><p class="d-desc">有一位资深颁奖季公关人员在金球奖提名名单公布后(名单中有26个提名)告诉我:“这确实是欧洲奖项的西部</p><div class="vp-note">机器翻译仅供快速阅读；原文标题：Academy Members Get Ballots For First Oscar Vote Of The Year, Plus ‘I Play Irwin’ As P.J. Byrne Goes One On One With The Real ‘Rocky’ Producer – Notes On The Season。片名、人名及具体事实请以原始报道为准。</div><figure class="source-media"><a href="https://deadline.com/2026/12/oscar-ballots-out-irwin-winkler-interview-notes-on-season-1237247314" target="_blank" rel="noopener"><img src="https://deadline.com/wp-content/uploads/2024/03/GettyImages-2999808.jpg" alt="When Academy 选员获得本年度首次奥斯卡投票选票,及‘我扮演 Irwin’中 P.J. Byrne 与真正的《洛基》制片人对话 - 季…" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>来源图片 · 点击查看原始报道</figcaption></figure><div class="media-empty"><strong>预告片暂未收录</strong><span>只有找到可追溯的官方或平台视频时才会加入播放器。</span></div><div class="vpanel pending"><div class="vp-h">来源说明</div><div class="vp-row pending"><span class="vpdot">?</span>当前为单一媒体线索，标题、摘要和发布时间均来自原始报道，尚未升级为已确认事实。</div><div class="vp-note">来源标注：媒体报道。收录不等于事实确认。</div></div><div class="srcbox"><div class="sb-h">原始信源</div><div class="sb-list"><a class="sb-i sb-main" href="https://deadline.com/2026/12/oscar-ballots-out-irwin-winkler-interview-notes-on-season-1237247314" target="_blank" rel="noopener"><span class="sb-b">Deadline · Film</span><span class="sb-name">Deadline · Film</span><span class="sb-a">&#8599;</span></a></div></div></div></details><details class="row row-media" data-cred="pending"><summary><div class="r-line"><span class="r-time">12/12 08:23</span><span class="r-kind">电影·渠道待确认 · 海外电影动态</span><span class="r-cred pending">媒体报道 · 1 条原文</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="r-media-body"><span class="poster-placeholder" aria-label="暂无来源图片">FILM</span><div class="r-media-txt"><div class="r-title">泰卢固青春片锁定终剪 克里希执导七名新人担纲林区拍摄</div><div class="r-lead">影片今年五月开机,八月在印度东北林区杀青,十一月至十二月补拍高潮段落,片名仍为工作名,公映日期与发行渠道尚未确定,背景配乐与终混完成后再启动宣传</div><div class="r-src"><span class="dot"></span>来源 · 电影界 · 国际电影界</div></div></div><div class="r-mat">查看原始信源</div></summary><div class="r-det"><p class="d-desc">影片今年五月开机,八月在印度东北林区杀青,十一月至十二月补拍高潮段落,片名仍为工作名,公映日期与发行渠道尚未确定,背景配乐与终混完成后再启动宣传</p><div class="media-empty"><strong>预告片暂未收录</strong><span>只有找到可追溯的官方或平台视频时才会加入播放器。</span></div><div class="vpanel pending"><div class="vp-h">来源说明</div><div class="vp-row pending"><span class="vpdot">?</span>当前为单一媒体线索，标题、摘要和发布时间均来自原始报道，尚未升级为已确认事实。</div><div class="vp-note">来源标注：媒体报道。收录不等于事实确认。</div></div><div class="srcbox"><div class="sb-h">原始信源</div><div class="sb-list"><a class="sb-i sb-main" href="https://www.dianyingjie.com.cn/2026/1212/415868.shtml" target="_blank" rel="noopener"><span class="sb-b">电影界 · 国际电影界</span><span class="sb-name">电影界 · 国际电影界</span><span class="sb-a">&#8599;</span></a></div></div></div></details><details class="row row-media" data-cred="pending"><summary><div class="r-line"><span class="r-time">12/12 08:23</span><span class="r-kind">电影·渠道待确认 · 海外电影动态</span><span class="r-cred pending">媒体报道 · 1 条原文</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="r-media-body"><span class="poster-placeholder" aria-label="暂无来源图片">FILM</span><div class="r-media-txt"><div class="r-title">朋克音乐公路片肯塔基杀青 梅伦迪诺执导布坎南李领衔巡演</div><div class="r-lead">音乐公路片近期在肯塔基州完成主体拍摄,梅伦迪诺自编自导,布坎南、伊丽莎白·李领衔,富勒姆、道格拉斯等参演</div><div class="r-src"><span class="dot"></span>来源 · 电影界 · 国际电影界</div></div></div><div class="r-mat">查看原始信源</div></summary><div class="r-det"><p class="d-desc">音乐公路片近期在肯塔基州完成主体拍摄,梅伦迪诺自编自导,布坎南、伊丽莎白·李领衔,富勒姆、道格拉斯等参演</p><div class="media-empty"><strong>预告片暂未收录</strong><span>只有找到可追溯的官方或平台视频时才会加入播放器。</span></div><div class="vpanel pending"><div class="vp-h">来源说明</div><div class="vp-row pending"><span class="vpdot">?</span>当前为单一媒体线索，标题、摘要和发布时间均来自原始报道，尚未升级为已确认事实。</div><div class="vp-note">来源标注：媒体报道。收录不等于事实确认。</div></div><div class="srcbox"><div class="sb-h">原始信源</div><div class="sb-list"><a class="sb-i sb-main" href="https://www.dianyingjie.com.cn/2026/1212/415867.shtml" target="_blank" rel="noopener"><span class="sb-b">电影界 · 国际电影界</span><span class="sb-name">电影界 · 国际电影界</span><span class="sb-a">&#8599;</span></a></div></div></div></details><details class="row row-media" data-cred="pending"><summary><div class="r-line"><span class="r-time">12/12 07:30</span><span class="r-kind">电影·渠道待确认 · 电影动态 · 机器翻译</span><span class="r-cred pending">媒体报道 · 1 条原文</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="r-media-body"><img class="r-thumb" src="https://deadline.com/wp-content/uploads/2026/12/Dog-Stars.jpg" alt="&#x27;狗星&#x27;: 阅读让雷德利·斯科特和马克·L·史密斯站在同一页面的剧本" loading="lazy" referrerpolicy="no-referrer"><div class="r-media-txt"><div class="r-title">&#x27;狗星&#x27;: 阅读让雷德利·斯科特和马克·L·史密斯站在同一页面的剧本</div><div class="r-lead">&#x27;读剧本&#x27;系列文章继续以《狗星》为焦点,这部电影让导演雷德利·斯科特与《荒野猎人》和《船舱男孩》编剧马克·L·史密斯合作,改编自彼得·海勒2012年的畅销书</div><div class="r-src"><span class="dot"></span>来源 · Deadline · Film</div></div></div><div class="r-mat">含来源图片 / 信源</div></summary><div class="r-det"><p class="d-desc">&#x27;读剧本&#x27;系列文章继续以《狗星》为焦点,这部电影让导演雷德利·斯科特与《荒野猎人》和《船舱男孩》编剧马克·L·史密斯合作,改编自彼得·海勒2012年的畅销书</p><div class="vp-note">机器翻译仅供快速阅读；原文标题：‘The Dog Stars’: Read The Screenplay That Got Ridley Scott And Mark L. Smith On The Same Page。片名、人名及具体事实请以原始报道为准。</div><figure class="source-media"><a href="https://deadline.com/2026/12/the-dog-stars-script-read-the-screenplay-mark-l-smith-1237246416" target="_blank" rel="noopener"><img src="https://deadline.com/wp-content/uploads/2026/12/Dog-Stars.jpg" alt="&#x27;狗星&#x27;: 阅读让雷德利·斯科特和马克·L·史密斯站在同一页面的剧本" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>来源图片 · 点击查看原始报道</figcaption></figure><div class="media-empty"><strong>预告片暂未收录</strong><span>只有找到可追溯的官方或平台视频时才会加入播放器。</span></div><div class="vpanel pending"><div class="vp-h">来源说明</div><div class="vp-row pending"><span class="vpdot">?</span>当前为单一媒体线索，标题、摘要和发布时间均来自原始报道，尚未升级为已确认事实。</div><div class="vp-note">来源标注：媒体报道。收录不等于事实确认。</div></div><div class="srcbox"><div class="sb-h">原始信源</div><div class="sb-list"><a class="sb-i sb-main" href="https://deadline.com/2026/12/the-dog-stars-script-read-the-screenplay-mark-l-smith-1237246416" target="_blank" rel="noopener"><span class="sb-b">Deadline · Film</span><span class="sb-name">Deadline · Film</span><span class="sb-a">&#8599;</span></a></div></div></div></details><details class="row row-media" data-cred="pending"><summary><div class="r-line"><span class="r-time">12/12 07:22</span><span class="r-kind">电影·渠道待确认 · 海外电影动态</span><span class="r-cred pending">媒体报道 · 1 条原文</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="r-media-body"><span class="poster-placeholder" aria-label="暂无来源图片">FILM</span><div class="r-media-txt"><div class="r-title">宝莱坞新片孟买开机 卡普尔苏塔里亚首度搭档演绎粗粝爱情</div><div class="r-lead">宝莱坞动作剧情片《帕尔瓦纳》定名,阿迪提亚·罗伊·卡普尔与塔拉·苏塔里亚首度搭档,已在孟买开机</div><div class="r-src"><span class="dot"></span>来源 · 电影界 · 国际电影界</div></div></div><div class="r-mat">查看原始信源</div></summary><div class="r-det"><p class="d-desc">宝莱坞动作剧情片《帕尔瓦纳》定名,阿迪提亚·罗伊·卡普尔与塔拉·苏塔里亚首度搭档,已在孟买开机</p><div class="media-empty"><strong>预告片暂未收录</strong><span>只有找到可追溯的官方或平台视频时才会加入播放器。</span></div><div class="vpanel pending"><div class="vp-h">来源说明</div><div class="vp-row pending"><span class="vpdot">?</span>当前为单一媒体线索，标题、摘要和发布时间均来自原始报道，尚未升级为已确认事实。</div><div class="vp-note">来源标注：媒体报道。收录不等于事实确认。</div></div><div class="srcbox"><div class="sb-h">原始信源</div><div class="sb-list"><a class="sb-i sb-main" href="https://www.dianyingjie.com.cn/2026/1212/415859.shtml" target="_blank" rel="noopener"><span class="sb-b">电影界 · 国际电影界</span><span class="sb-name">电影界 · 国际电影界</span><span class="sb-a">&#8599;</span></a></div></div></div></details><details class="row row-media" data-cred="pending"><summary><div class="r-line"><span class="r-time">12/12 07:22</span><span class="r-kind">电影·渠道待确认 · 海外电影动态</span><span class="r-cred pending">媒体报道 · 1 条原文</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="r-media-body"><span class="poster-placeholder" aria-label="暂无来源图片">FILM</span><div class="r-media-txt"><div class="r-title">马拉雅拉姆警匪片完成拍摄 新导演埃尔温执导本土阵容联袂参演</div><div class="r-lead">一部马拉雅拉姆语警匪片已在切尔塔拉杀青,新人导演埃尔温·约翰逊执导,两家本地机构联合出品</div><div class="r-src"><span class="dot"></span>来源 · 电影界 · 国际电影界</div></div></div><div class="r-mat">查看原始信源</div></summary><div class="r-det"><p class="d-desc">一部马拉雅拉姆语警匪片已在切尔塔拉杀青,新人导演埃尔温·约翰逊执导,两家本地机构联合出品</p><div class="media-empty"><strong>预告片暂未收录</strong><span>只有找到可追溯的官方或平台视频时才会加入播放器。</span></div><div class="vpanel pending"><div class="vp-h">来源说明</div><div class="vp-row pending"><span class="vpdot">?</span>当前为单一媒体线索，标题、摘要和发布时间均来自原始报道，尚未升级为已确认事实。</div><div class="vp-note">来源标注：媒体报道。收录不等于事实确认。</div></div><div class="srcbox"><div class="sb-h">原始信源</div><div class="sb-list"><a class="sb-i sb-main" href="https://www.dianyingjie.com.cn/2026/1212/415858.shtml" target="_blank" rel="noopener"><span class="sb-b">电影界 · 国际电影界</span><span class="sb-name">电影界 · 国际电影界</span><span class="sb-a">&#8599;</span></a></div></div></div></details><details class="row row-media" data-cred="pending"><summary><div class="r-line"><span class="r-time">12/12 06:32</span><span class="r-kind">电影·渠道待确认 · 电影动态 · 机器翻译</span><span class="r-cred pending">媒体报道 · 1 条原文</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="r-media-body"><img class="r-thumb" src="https://deadline.com/wp-content/uploads/2026/12/Violent-Night-2.jpg" alt="David Harbour 谈在《暴力之夜2》中与 Kristen Bell 重聚,他们曾是“百老汇的孩子们”" loading="lazy" referrerpolicy="no-referrer"><div class="r-media-txt"><div class="r-title">David Harbour 谈在《暴力之夜2》中与 Kristen Bell 重聚,他们曾是“百老汇的孩子们”</div><div class="r-lead">这位两次金球奖提名者最近提到,他在与 Kristen Bell 一起出演这部圣诞动作喜剧续集之前就已经认识她很久了,该片将于 12 月 4 日在影院上映,[...]</div><div class="r-src"><span class="dot"></span>来源 · Deadline · Film</div></div></div><div class="r-mat">含来源图片 / 信源</div></summary><div class="r-det"><p class="d-desc">这位两次金球奖提名者最近提到,他在与 Kristen Bell 一起出演这部圣诞动作喜剧续集之前就已经认识她很久了,该片将于 12 月 4 日在影院上映,[...]</p><div class="vp-note">机器翻译仅供快速阅读；原文标题：David Harbour On Reuniting With Kristen Bell In ‘Violent Night 2’ After They Were “Broadway Kids Together”。片名、人名及具体事实请以原始报道为准。</div><figure class="source-media"><a href="https://deadline.com/2026/12/david-harbour-kristen-bell-violent-night-2-broadway-kids-1237248756" target="_blank" rel="noopener"><img src="https://deadline.com/wp-content/uploads/2026/12/Violent-Night-2.jpg" alt="David Harbour 谈在《暴力之夜2》中与 Kristen Bell 重聚,他们曾是“百老汇的孩子们”" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>来源图片 · 点击查看原始报道</figcaption></figure><div class="media-empty"><strong>预告片暂未收录</strong><span>只有找到可追溯的官方或平台视频时才会加入播放器。</span></div><div class="vpanel pending"><div class="vp-h">来源说明</div><div class="vp-row pending"><span class="vpdot">?</span>当前为单一媒体线索，标题、摘要和发布时间均来自原始报道，尚未升级为已确认事实。</div><div class="vp-note">来源标注：媒体报道。收录不等于事实确认。</div></div><div class="srcbox"><div class="sb-h">原始信源</div><div class="sb-list"><a class="sb-i sb-main" href="https://deadline.com/2026/12/david-harbour-kristen-bell-violent-night-2-broadway-kids-1237248756" target="_blank" rel="noopener"><span class="sb-b">Deadline · Film</span><span class="sb-name">Deadline · Film</span><span class="sb-a">&#8599;</span></a></div></div></div></details><details class="row row-media" data-cred="pending"><summary><div class="r-line"><span class="r-time">12/12 02:45</span><span class="r-kind">电影·渠道待确认 · 电影动态 · 机器翻译</span><span class="r-cred pending">媒体报道 · 1 条原文</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="r-media-body"><img class="r-thumb" src="https://deadline.com/wp-content/uploads/2026/12/JCO13071.jpg" alt="&#x27;愤怒的小鸟大电影3&#x27;红毯照片:沃克·斯科贝尔与他的&#x27;珀西·杰克逊&#x27;家庭、艾玛·迈尔斯、蕾切尔·布鲁姆等人同台" loading="lazy" referrerpolicy="no-referrer"><div class="r-media-txt"><div class="r-title">&#x27;愤怒的小鸟大电影3&#x27;红毯照片:沃克·斯科贝尔与他的&#x27;珀西·杰克逊&#x27;家庭、艾玛·迈尔斯、蕾切尔·布鲁姆等人同台</div><div class="r-lead">动画电影定于12月在美国上映</div><div class="r-src"><span class="dot"></span>来源 · Deadline · Film</div></div></div><div class="r-mat">含来源图片 / 信源</div></summary><div class="r-det"><p class="d-desc">动画电影定于12月在美国上映</p><div class="vp-note">机器翻译仅供快速阅读；原文标题：‘The Angry Birds Movie 3’ Red Carpet Photos: Walker Scobell Joined By His ‘Percy Jackson’ Family, Emma Myers, Rachel Bloom &amp; More。片名、人名及具体事实请以原始报道为准。</div><figure class="source-media"><a href="https://deadline.com/gallery/the-angry-birds-movie-3-red-carpet-photos-paramount" target="_blank" rel="noopener"><img src="https://deadline.com/wp-content/uploads/2026/12/JCO13071.jpg" alt="&#x27;愤怒的小鸟大电影3&#x27;红毯照片:沃克·斯科贝尔与他的&#x27;珀西·杰克逊&#x27;家庭、艾玛·迈尔斯、蕾切尔·布鲁姆等人同台" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>来源图片 · 点击查看原始报道</figcaption></figure><div class="media-empty"><strong>预告片暂未收录</strong><span>只有找到可追溯的官方或平台视频时才会加入播放器。</span></div><div class="vpanel pending"><div class="vp-h">来源说明</div><div class="vp-row pending"><span class="vpdot">?</span>当前为单一媒体线索，标题、摘要和发布时间均来自原始报道，尚未升级为已确认事实。</div><div class="vp-note">来源标注：媒体报道。收录不等于事实确认。</div></div><div class="srcbox"><div class="sb-h">原始信源</div><div class="sb-list"><a class="sb-i sb-main" href="https://deadline.com/gallery/the-angry-birds-movie-3-red-carpet-photos-paramount" target="_blank" rel="noopener"><span class="sb-b">Deadline · Film</span><span class="sb-name">Deadline · Film</span><span class="sb-a">&#8599;</span></a></div></div></div></details><details class="row row-media" data-cred="pending"><summary><div class="r-line"><span class="r-time">12/12 02:04</span><span class="r-kind">电影·渠道待确认 · 电影动态 · 英文原文</span><span class="r-cred pending">媒体报道 · 1 条原文</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="r-media-body"><img class="r-thumb" src="https://deadline.com/wp-content/uploads/2026/12/Timothee-Chalamet-and-Luca-Guadagnino.jpg" alt="Universal In Talks For Hot Package ‘Five Decembers’ Reuniting Timothée C…" loading="lazy" referrerpolicy="no-referrer"><div class="r-media-txt"><div class="r-title">Universal In Talks For Hot Package ‘Five Decembers’ Reuniting Timothée C…</div><div class="r-lead">Hot package season is upon us, and it looks like Universal may have landed one of the bigger ones. Deadli…</div><div class="r-src"><span class="dot"></span>来源 · Deadline · Film</div></div></div><div class="r-mat">含来源图片 / 信源</div></summary><div class="r-det"><p class="d-desc">Hot package season is upon us, and it looks like Universal may have landed one of the bigger ones. Deadli…</p><div class="vp-note">自动翻译暂不可用，保留英文原文和来源链接，不遗漏这条消息。</div><figure class="source-media"><a href="https://deadline.com/2026/12/universal-five-decembers-timothee-chalamet-luca-guadagnino-1237248376" target="_blank" rel="noopener"><img src="https://deadline.com/wp-content/uploads/2026/12/Timothee-Chalamet-and-Luca-Guadagnino.jpg" alt="Universal In Talks For Hot Package ‘Five Decembers’ Reuniting Timothée C…" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>来源图片 · 点击查看原始报道</figcaption></figure><div class="media-empty"><strong>预告片暂未收录</strong><span>只有找到可追溯的官方或平台视频时才会加入播放器。</span></div><div class="vpanel pending"><div class="vp-h">来源说明</div><div class="vp-row pending"><span class="vpdot">?</span>当前为单一媒体线索，标题、摘要和发布时间均来自原始报道，尚未升级为已确认事实。</div><div class="vp-note">来源标注：媒体报道。收录不等于事实确认。</div></div><div class="srcbox"><div class="sb-h">原始信源</div><div class="sb-list"><a class="sb-i sb-main" href="https://deadline.com/2026/12/universal-five-decembers-timothee-chalamet-luca-guadagnino-1237248376" target="_blank" rel="noopener"><span class="sb-b">Deadline · Film</span><span class="sb-name">Deadline · Film</span><span class="sb-a">&#8599;</span></a></div></div></div></details><details class="row row-media" data-cred="pending"><summary><div class="r-line"><span class="r-time">12/12 02:00</span><span class="r-kind">电影·渠道待确认 · 电影动态 · 机器翻译</span><span class="r-cred pending">媒体报道 · 1 条原文</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="r-media-body"><img class="r-thumb" src="https://deadline.com/wp-content/uploads/2026/12/PGA-Awards-2027.jpg" alt="When Producers Guild 公布 2027 年 PGA 奖提名,涵盖体育、儿童和短片节目" loading="lazy" referrerpolicy="no-referrer"><div class="r-media-txt"><div class="r-title">When Producers Guild 公布 2027 年 PGA 奖提名,涵盖体育、儿童和短片节目</div><div class="r-lead">, 10 AM: 今天早上,美国制片人工会宣布了其第 38 届年度 PGA 奖的体育、儿童和短片类别的提名</div><div class="r-src"><span class="dot"></span>来源 · Deadline · TV</div></div></div><div class="r-mat">含来源图片 / 信源</div></summary><div class="r-det"><p class="d-desc">, 10 AM: 今天早上,美国制片人工会宣布了其第 38 届年度 PGA 奖的体育、儿童和短片类别的提名</p><div class="vp-note">机器翻译仅供快速阅读；原文标题：Producers Guild Reveals 2027 PGA Awards Nominations For Sports, Kids &amp; Shortform Programs。片名、人名及具体事实请以原始报道为准。</div><figure class="source-media"><a href="https://deadline.com/2026/12/producers-guild-awards-2027-nominations-list-1237244266" target="_blank" rel="noopener"><img src="https://deadline.com/wp-content/uploads/2026/12/PGA-Awards-2027.jpg" alt="When Producers Guild 公布 2027 年 PGA 奖提名,涵盖体育、儿童和短片节目" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>来源图片 · 点击查看原始报道</figcaption></figure><div class="media-empty"><strong>预告片暂未收录</strong><span>只有找到可追溯的官方或平台视频时才会加入播放器。</span></div><div class="vpanel pending"><div class="vp-h">来源说明</div><div class="vp-row pending"><span class="vpdot">?</span>当前为单一媒体线索，标题、摘要和发布时间均来自原始报道，尚未升级为已确认事实。</div><div class="vp-note">来源标注：媒体报道。收录不等于事实确认。</div></div><div class="srcbox"><div class="sb-h">原始信源</div><div class="sb-list"><a class="sb-i sb-main" href="https://deadline.com/2026/12/producers-guild-awards-2027-nominations-list-1237244266" target="_blank" rel="noopener"><span class="sb-b">Deadline · TV</span><span class="sb-name">Deadline · TV</span><span class="sb-a">&#8599;</span></a></div></div></div></details><details class="row row-media" data-cred="pending"><summary><div class="r-line"><span class="r-time">12/12 01:45</span><span class="r-kind">电影·渠道待确认 · 电影动态 · 机器翻译</span><span class="r-cred pending">媒体报道 · 1 条原文</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="r-media-body"><img class="r-thumb" src="https://deadline.com/wp-content/uploads/2026/12/artificial-la-red-carpet-premiere.jpg" alt="&#x27;人工智能&#x27;洛杉矶首映照片:安德鲁·加菲尔德,Yura Borisov,比莉·劳德等" loading="lazy" referrerpolicy="no-referrer"><div class="r-media-txt"><div class="r-title">&#x27;人工智能&#x27;洛杉矶首映照片:安德鲁·加菲尔德,Yura Borisov,比莉·劳德等</div><div class="r-lead">该电影由西蒙·里奇编写,瓜达尼诺执导,计划在影院上映</div><div class="r-src"><span class="dot"></span>来源 · Deadline · Film</div></div></div><div class="r-mat">含来源图片 / 信源</div></summary><div class="r-det"><p class="d-desc">该电影由西蒙·里奇编写,瓜达尼诺执导,计划在影院上映</p><div class="vp-note">机器翻译仅供快速阅读；原文标题：‘Artificial’ LA Premiere Photos: Andrew Garfield, Yura Borisov, Billie Lourd &amp; More。片名、人名及具体事实请以原始报道为准。</div><figure class="source-media"><a href="https://deadline.com/gallery/artificial-los-angeles-premiere-red-carpet-photos" target="_blank" rel="noopener"><img src="https://deadline.com/wp-content/uploads/2026/12/artificial-la-red-carpet-premiere.jpg" alt="&#x27;人工智能&#x27;洛杉矶首映照片:安德鲁·加菲尔德,Yura Borisov,比莉·劳德等" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>来源图片 · 点击查看原始报道</figcaption></figure><div class="media-empty"><strong>预告片暂未收录</strong><span>只有找到可追溯的官方或平台视频时才会加入播放器。</span></div><div class="vpanel pending"><div class="vp-h">来源说明</div><div class="vp-row pending"><span class="vpdot">?</span>当前为单一媒体线索，标题、摘要和发布时间均来自原始报道，尚未升级为已确认事实。</div><div class="vp-note">来源标注：媒体报道。收录不等于事实确认。</div></div><div class="srcbox"><div class="sb-h">原始信源</div><div class="sb-list"><a class="sb-i sb-main" href="https://deadline.com/gallery/artificial-los-angeles-premiere-red-carpet-photos" target="_blank" rel="noopener"><span class="sb-b">Deadline · Film</span><span class="sb-name">Deadline · Film</span><span class="sb-a">&#8599;</span></a></div></div></div></details><details class="row row-media" data-cred="pending"><summary><div class="r-line"><span class="r-time">12/12 00:38</span><span class="r-kind">电影·渠道待确认 · 电影动态 · 机器翻译</span><span class="r-cred pending">媒体报道 · 1 条原文</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="r-media-body"><img class="r-thumb" src="https://www.hollywoodreporter.com/wp-content/uploads/2026/12/Unknown-1_566921.jpeg?crop=0px%2C294px%2C1365px%2C763px&amp;resize=1440%2C810" alt="Alec Baldwin 称 Donald Trump 使美国人“精神疲惫”" loading="lazy" referrerpolicy="no-referrer"><div class="r-media-txt"><div class="r-title">Alec Baldwin 称 Donald Trump 使美国人“精神疲惫”</div><div class="r-lead">这位《30 Rock》的演员表示,美国中期选举标志着“试图摆脱这种状态”的开始,他在葡萄牙的 Tribeca Lisboa Festival 上发表了此番言论</div><div class="r-src"><span class="dot"></span>来源 · The Hollywood Reporter · Movies</div></div></div><div class="r-mat">含来源图片 / 信源</div></summary><div class="r-det"><p class="d-desc">这位《30 Rock》的演员表示,美国中期选举标志着“试图摆脱这种状态”的开始,他在葡萄牙的 Tribeca Lisboa Festival 上发表了此番言论</p><div class="vp-note">机器翻译仅供快速阅读；原文标题：Alec Baldwin Says Donald Trump Has Left Americans “Spiritually Exhausted”。片名、人名及具体事实请以原始报道为准。</div><figure class="source-media"><a href="https://www.hollywoodreporter.com/movies/movie-news/alec-baldwin-trump-era-spiritually-exhausted-1236774825" target="_blank" rel="noopener"><img src="https://www.hollywoodreporter.com/wp-content/uploads/2026/12/Unknown-1_566921.jpeg?crop=0px%2C294px%2C1365px%2C763px&amp;resize=1440%2C810" alt="Alec Baldwin 称 Donald Trump 使美国人“精神疲惫”" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>来源图片 · 点击查看原始报道</figcaption></figure><div class="media-empty"><strong>预告片暂未收录</strong><span>只有找到可追溯的官方或平台视频时才会加入播放器。</span></div><div class="vpanel pending"><div class="vp-h">来源说明</div><div class="vp-row pending"><span class="vpdot">?</span>当前为单一媒体线索，标题、摘要和发布时间均来自原始报道，尚未升级为已确认事实。</div><div class="vp-note">来源标注：媒体报道。收录不等于事实确认。</div></div><div class="srcbox"><div class="sb-h">原始信源</div><div class="sb-list"><a class="sb-i sb-main" href="https://www.hollywoodreporter.com/movies/movie-news/alec-baldwin-trump-era-spiritually-exhausted-1236774825" target="_blank" rel="noopener"><span class="sb-b">The Hollywood Reporter · Movies</span><span class="sb-name">The Hollywood Reporter · Movies</span><span class="sb-a">&#8599;</span></a></div></div></div></details><details class="row row-media" data-cred="pending"><summary><div class="r-line"><span class="r-time">12/12 02:06</span><span class="r-kind">剧集 · 剧集动态 · 机器翻译</span><span class="r-cred pending">媒体报道 · 1 条原文</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="r-media-body"><img class="r-thumb" src="https://deadline.com/wp-content/uploads/2026/12/FROM_S4_UT_410_251029_REACHR_06340_R_3000.jpg" alt="&#x27;From&#x27; 完成了第五季也是最后一季的拍摄" loading="lazy" referrerpolicy="no-referrer"><div class="r-media-txt"><div class="r-title">&#x27;From&#x27; 完成了第五季也是最后一季的拍摄</div><div class="r-src"><span class="dot"></span>来源 · Deadline · TV</div></div></div><div class="r-mat">含来源图片 / 信源</div></summary><div class="r-det"><div class="vp-note">机器翻译仅供快速阅读；原文标题：‘From’ Wraps Filming For Fifth &amp; Final Season。片名、人名及具体事实请以原始报道为准。</div><figure class="source-media"><a href="https://deadline.com/2026/12/from-season-5-filming-ends-1237248366" target="_blank" rel="noopener"><img src="https://deadline.com/wp-content/uploads/2026/12/FROM_S4_UT_410_251029_REACHR_06340_R_3000.jpg" alt="&#x27;From&#x27; 完成了第五季也是最后一季的拍摄" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>来源图片 · 点击查看原始报道</figcaption></figure><div class="media-empty"><strong>预告片暂未收录</strong><span>只有找到可追溯的官方或平台视频时才会加入播放器。</span></div><div class="vpanel pending"><div class="vp-h">来源说明</div><div class="vp-row pending"><span class="vpdot">?</span>当前为单一媒体线索，标题、摘要和发布时间均来自原始报道，尚未升级为已确认事实。</div><div class="vp-note">来源标注：媒体报道。收录不等于事实确认。</div></div><div class="srcbox"><div class="sb-h">原始信源</div><div class="sb-list"><a class="sb-i sb-main" href="https://deadline.com/2026/12/from-season-5-filming-ends-1237248366" target="_blank" rel="noopener"><span class="sb-b">Deadline · TV</span><span class="sb-name">Deadline · TV</span><span class="sb-a">&#8599;</span></a></div></div></div></details><details class="row row-media" data-cred="pending"><summary><div class="r-line"><span class="r-time">12/12 02:01</span><span class="r-kind">剧集 · 剧集动态 · 机器翻译</span><span class="r-cred pending">媒体报道 · 1 条原文</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="r-media-body"><span class="poster-placeholder" aria-label="暂无来源图片">FILM</span><div class="r-media-txt"><div class="r-title">When 2027 年制片人工会奖儿童、体育和短片提名名单揭晓</div><div class="r-lead">When 获奖者将在二月份的东海岸和西海岸庆祝活动中宣布</div><div class="r-src"><span class="dot"></span>来源 · The Hollywood Reporter · TV</div></div></div><div class="r-mat">查看原始信源</div></summary><div class="r-det"><p class="d-desc">When 获奖者将在二月份的东海岸和西海岸庆祝活动中宣布</p><div class="vp-note">机器翻译仅供快速阅读；原文标题：2027 Producers Guild Awards’ Children’s, Sports and Shortform Nominees Revealed。片名、人名及具体事实请以原始报道为准。</div><div class="media-empty"><strong>预告片暂未收录</strong><span>只有找到可追溯的官方或平台视频时才会加入播放器。</span></div><div class="vpanel pending"><div class="vp-h">来源说明</div><div class="vp-row pending"><span class="vpdot">?</span>当前为单一媒体线索，标题、摘要和发布时间均来自原始报道，尚未升级为已确认事实。</div><div class="vp-note">来源标注：媒体报道。收录不等于事实确认。</div></div><div class="srcbox"><div class="sb-h">原始信源</div><div class="sb-list"><a class="sb-i sb-main" href="https://www.hollywoodreporter.com/tv/tv-news/2027-producers-guild-awards-childrens-sports-shortform-nominees-1236774938" target="_blank" rel="noopener"><span class="sb-b">The Hollywood Reporter · TV</span><span class="sb-name">The Hollywood Reporter · TV</span><span class="sb-a">&#8599;</span></a></div></div></div></details><details class="row row-media" data-cred="pending"><summary><div class="r-line"><span class="r-time">12/12 02:00</span><span class="r-kind">剧集 · 剧集动态 · 机器翻译</span><span class="r-cred pending">媒体报道 · 1 条原文</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="r-media-body"><img class="r-thumb" src="https://variety.com/wp-content/uploads/2026/12/split-image-1000_1b9c2c.jpg" alt="&#x27;珀西·杰克逊与奥林匹亚人&#x27;,&#x27;斯努比营地&#x27;,&#x27;泰森&#x27;,&#x27;德西·莱迪克·福克斯解说&#x27;等入围制片人工会奖体育、儿童和短片类别提名" loading="lazy" referrerpolicy="no-referrer"><div class="r-media-txt"><div class="r-title">&#x27;珀西·杰克逊与奥林匹亚人&#x27;,&#x27;斯努比营地&#x27;,&#x27;泰森&#x27;,&#x27;德西·莱迪克·福克斯解说&#x27;等入围制片人工会奖体育、儿童和短片类别提名</div><div class="r-lead">美国制片人工会揭晓了第38届年度制片人工会奖体育、儿童和短片类别的提名——其中有一些熟悉的标题</div><div class="r-src"><span class="dot"></span>来源 · Variety · TV</div></div></div><div class="r-mat">含来源图片 / 信源</div></summary><div class="r-det"><p class="d-desc">美国制片人工会揭晓了第38届年度制片人工会奖体育、儿童和短片类别的提名——其中有一些熟悉的标题</p><div class="vp-note">机器翻译仅供快速阅读；原文标题：‘Percy Jackson and the Olympians,’ ‘Camp Snoopy,’ ‘Tyson,’ ‘Desi Lydic Foxsplains’ Among PGA Nominees in Sports, Children’s and Short-Form。片名、人名及具体事实请以原始报道为准。</div><figure class="source-media"><a href="https://variety.com/2026/tv/news/producers-guild-nominees-sports-childrens-short-form-2027-1236972575" target="_blank" rel="noopener"><img src="https://variety.com/wp-content/uploads/2026/12/split-image-1000_1b9c2c.jpg" alt="&#x27;珀西·杰克逊与奥林匹亚人&#x27;,&#x27;斯努比营地&#x27;,&#x27;泰森&#x27;,&#x27;德西·莱迪克·福克斯解说&#x27;等入围制片人工会奖体育、儿童和短片类别提名" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>来源图片 · 点击查看原始报道</figcaption></figure><div class="media-empty"><strong>预告片暂未收录</strong><span>只有找到可追溯的官方或平台视频时才会加入播放器。</span></div><div class="vpanel pending"><div class="vp-h">来源说明</div><div class="vp-row pending"><span class="vpdot">?</span>当前为单一媒体线索，标题、摘要和发布时间均来自原始报道，尚未升级为已确认事实。</div><div class="vp-note">来源标注：媒体报道。收录不等于事实确认。</div></div><div class="srcbox"><div class="sb-h">原始信源</div><div class="sb-list"><a class="sb-i sb-main" href="https://variety.com/2026/tv/news/producers-guild-nominees-sports-childrens-short-form-2027-1236972575" target="_blank" rel="noopener"><span class="sb-b">Variety · TV</span><span class="sb-name">Variety · TV</span><span class="sb-a">&#8599;</span></a></div></div></div></details><details class="row row-media" data-cred="pending"><summary><div class="r-line"><span class="r-time">12/12 01:46</span><span class="r-kind">剧集 · 剧集动态 · 机器翻译</span><span class="r-cred pending">媒体报道 · 1 条原文</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="r-media-body"><img class="r-thumb" src="https://deadline.com/wp-content/uploads/2026/07/GettyImages-2286805563.jpg" alt="netflix即将以近40亿美元的价格获得美国世界杯转播权" loading="lazy" referrerpolicy="no-referrer"><div class="r-media-txt"><div class="r-title">netflix即将以近40亿美元的价格获得美国世界杯转播权</div><div class="r-lead">,netflix即将获得2030年和2034年FIFA世界杯足球锦标赛的转播权,据对手竞标方Fox Sports周五发表的声明称</div><div class="r-src"><span class="dot"></span>来源 · Deadline · TV</div></div></div><div class="r-mat">含来源图片 / 信源</div></summary><div class="r-det"><p class="d-desc">,netflix即将获得2030年和2034年FIFA世界杯足球锦标赛的转播权,据对手竞标方Fox Sports周五发表的声明称</p><div class="vp-note">机器翻译仅供快速阅读；原文标题：Netflix Closes In On U.S. World Cup Rights Deal Worth Almost $4B。片名、人名及具体事实请以原始报道为准。</div><figure class="source-media"><a href="https://deadline.com/2026/12/netflix-world-cup-rights-fox-sports-1237248219" target="_blank" rel="noopener"><img src="https://deadline.com/wp-content/uploads/2026/07/GettyImages-2286805563.jpg" alt="netflix即将以近40亿美元的价格获得美国世界杯转播权" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>来源图片 · 点击查看原始报道</figcaption></figure><div class="media-empty"><strong>预告片暂未收录</strong><span>只有找到可追溯的官方或平台视频时才会加入播放器。</span></div><div class="vpanel pending"><div class="vp-h">来源说明</div><div class="vp-row pending"><span class="vpdot">?</span>当前为单一媒体线索，标题、摘要和发布时间均来自原始报道，尚未升级为已确认事实。</div><div class="vp-note">来源标注：媒体报道。收录不等于事实确认。</div></div><div class="srcbox"><div class="sb-h">原始信源</div><div class="sb-list"><a class="sb-i sb-main" href="https://deadline.com/2026/12/netflix-world-cup-rights-fox-sports-1237248219" target="_blank" rel="noopener"><span class="sb-b">Deadline · TV</span><span class="sb-name">Deadline · TV</span><span class="sb-a">&#8599;</span></a></div></div></div></details><details class="row row-media" data-cred="pending"><summary><div class="r-line"><span class="r-time">12/12 01:27</span><span class="r-kind">剧集 · 剧集动态 · 机器翻译</span><span class="r-cred pending">媒体报道 · 1 条原文</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="r-media-body"><img class="r-thumb" src="https://variety.com/wp-content/uploads/2026/12/GettyImages-2286805736.jpg" alt="netflix获得2030年和2034年男子FIFA世界杯的流媒体播放权,金额近40亿美元" loading="lazy" referrerpolicy="no-referrer"><div class="r-media-txt"><div class="r-title">netflix获得2030年和2034年男子FIFA世界杯的流媒体播放权,金额近40亿美元</div><div class="r-lead">据variety报道,netflix为这两项足球赛事支付了近40亿美元,一位消息人士证实了彭博社的报道[...]</div><div class="r-src"><span class="dot"></span>来源 · Variety · TV</div></div></div><div class="r-mat">含来源图片 / 信源</div></summary><div class="r-det"><p class="d-desc">据variety报道,netflix为这两项足球赛事支付了近40亿美元,一位消息人士证实了彭博社的报道[...]</p><div class="vp-note">机器翻译仅供快速阅读；原文标题：Netflix Lands FIFA Men’s World Cup Streaming Rights for 2030 and 2034 for Almost $4 Billion。片名、人名及具体事实请以原始报道为准。</div><figure class="source-media"><a href="https://variety.com/2026/tv/news/netflix-fifa-world-cup-streaming-rights-2030-2034-1236972516" target="_blank" rel="noopener"><img src="https://variety.com/wp-content/uploads/2026/12/GettyImages-2286805736.jpg" alt="netflix获得2030年和2034年男子FIFA世界杯的流媒体播放权,金额近40亿美元" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>来源图片 · 点击查看原始报道</figcaption></figure><div class="media-empty"><strong>预告片暂未收录</strong><span>只有找到可追溯的官方或平台视频时才会加入播放器。</span></div><div class="vpanel pending"><div class="vp-h">来源说明</div><div class="vp-row pending"><span class="vpdot">?</span>当前为单一媒体线索，标题、摘要和发布时间均来自原始报道，尚未升级为已确认事实。</div><div class="vp-note">来源标注：媒体报道。收录不等于事实确认。</div></div><div class="srcbox"><div class="sb-h">原始信源</div><div class="sb-list"><a class="sb-i sb-main" href="https://variety.com/2026/tv/news/netflix-fifa-world-cup-streaming-rights-2030-2034-1236972516" target="_blank" rel="noopener"><span class="sb-b">Variety · TV</span><span class="sb-name">Variety · TV</span><span class="sb-a">&#8599;</span></a></div></div></div></details><details class="row row-media" data-cred="pending"><summary><div class="r-line"><span class="r-time">12/12 01:17</span><span class="r-kind">剧集 · 剧集动态 · 机器翻译</span><span class="r-cred pending">媒体报道 · 1 条原文</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="r-media-body"><span class="poster-placeholder" aria-label="暂无来源图片">FILM</span><div class="r-media-txt"><div class="r-title">I.K. 罗琳不会出席HBO的《哈利·波特》首映式,因争议</div><div class="r-lead">这位有争议的作者表示,她将跳过在伦敦举行的首季全球首映式</div><div class="r-src"><span class="dot"></span>来源 · The Hollywood Reporter · TV</div></div></div><div class="r-mat">查看原始信源</div></summary><div class="r-det"><p class="d-desc">这位有争议的作者表示,她将跳过在伦敦举行的首季全球首映式</p><div class="vp-note">机器翻译仅供快速阅读；原文标题：J.K. Rowling Won’t Attend HBO’s ‘Harry Potter’ Premiere Amid Controversy。片名、人名及具体事实请以原始报道为准。</div><div class="media-empty"><strong>预告片暂未收录</strong><span>只有找到可追溯的官方或平台视频时才会加入播放器。</span></div><div class="vpanel pending"><div class="vp-h">来源说明</div><div class="vp-row pending"><span class="vpdot">?</span>当前为单一媒体线索，标题、摘要和发布时间均来自原始报道，尚未升级为已确认事实。</div><div class="vp-note">来源标注：媒体报道。收录不等于事实确认。</div></div><div class="srcbox"><div class="sb-h">原始信源</div><div class="sb-list"><a class="sb-i sb-main" href="https://www.hollywoodreporter.com/tv/tv-news/j-k-rowling-hbo-harry-potter-premiere-1236774876" target="_blank" rel="noopener"><span class="sb-b">The Hollywood Reporter · TV</span><span class="sb-name">The Hollywood Reporter · TV</span><span class="sb-a">&#8599;</span></a></div></div></div></details><details class="row row-media" data-cred="pending"><summary><div class="r-line"><span class="r-time">12/12 00:50</span><span class="r-kind">剧集 · 剧集动态 · 机器翻译</span><span class="r-cred pending">媒体报道 · 1 条原文</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="r-media-body"><img class="r-thumb" src="https://variety.com/wp-content/uploads/2024/03/jk-rowling.jpg" alt="Justine·K·罗琳不会出席伦敦的《哈利·波特》系列全球首映" loading="lazy" referrerpolicy="no-referrer"><div class="r-media-txt"><div class="r-title">Justine·K·罗琳不会出席伦敦的《哈利·波特》系列全球首映</div><div class="r-lead">这位有争议的作者在X上转发了她的代理人尼尔·布莱尔(Neil Blair)关于12月16日首映准备的帖子,并说:“向这部精彩制作的所有参与者致以最诚挚的祝贺</div><div class="r-src"><span class="dot"></span>来源 · Variety · TV</div></div></div><div class="r-mat">含来源图片 / 信源</div></summary><div class="r-det"><p class="d-desc">这位有争议的作者在X上转发了她的代理人尼尔·布莱尔(Neil Blair)关于12月16日首映准备的帖子,并说:“向这部精彩制作的所有参与者致以最诚挚的祝贺</p><div class="vp-note">机器翻译仅供快速阅读；原文标题：J.K. Rowling Will Not Attend ‘Harry Potter’ Series World Premiere in London。片名、人名及具体事实请以原始报道为准。</div><figure class="source-media"><a href="https://variety.com/2026/tv/global/jk-rowling-harry-potter-premiere-london-1236972496" target="_blank" rel="noopener"><img src="https://variety.com/wp-content/uploads/2024/03/jk-rowling.jpg" alt="Justine·K·罗琳不会出席伦敦的《哈利·波特》系列全球首映" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>来源图片 · 点击查看原始报道</figcaption></figure><div class="media-empty"><strong>预告片暂未收录</strong><span>只有找到可追溯的官方或平台视频时才会加入播放器。</span></div><div class="vpanel pending"><div class="vp-h">来源说明</div><div class="vp-row pending"><span class="vpdot">?</span>当前为单一媒体线索，标题、摘要和发布时间均来自原始报道，尚未升级为已确认事实。</div><div class="vp-note">来源标注：媒体报道。收录不等于事实确认。</div></div><div class="srcbox"><div class="sb-h">原始信源</div><div class="sb-list"><a class="sb-i sb-main" href="https://variety.com/2026/tv/global/jk-rowling-harry-potter-premiere-london-1236972496" target="_blank" rel="noopener"><span class="sb-b">Variety · TV</span><span class="sb-name">Variety · TV</span><span class="sb-a">&#8599;</span></a></div></div></div></details></div></section>
+<section id="m-obs" class="market" aria-label="行业观察">
+<div class="mk-head"><span class="bar"></span><h2>行业观察</h2><span class="en">OBSERVATION</span><span class="n">0</span></div>
+<div class="feed"><div class="mk-empty"><strong>暂未收录今天的行业观察消息</strong><span>当前来源暂未收录新增内容，可查看历史归档。</span></div></div></section>
+<section id="source-pool-slot"><details class="source-pool"><summary><span>更多原始线索</span><b>43 组</b></summary><p>首页按事件提炼，并非全部抓取结果。这里保留同日其他动态与被筛掉的低信息量发布；合并事件的每条原文可在对应卡片中查看。来源收录不等于事实核实。</p><ul><li><strong>动作惊悚片南达科他杀青 杜夫朗格饰演联邦执法官带队突围</strong><span>简报之外的同日动态</span><div><a href="https://www.dianyingjie.com.cn/2026/1212/415857.shtml" target="_blank" rel="noopener">电影界 · 国际电影界 ↗</a></div></li><li><strong>拉贾斯坦浪漫喜剧杀青 吉滕德拉库马尔玛瓦什演绎非常规情缘</strong><span>简报之外的同日动态</span><div><a href="https://www.dianyingjie.com.cn/2026/1212/415850.shtml" target="_blank" rel="noopener">电影界 · 国际电影界 ↗</a></div></li><li><strong>心理惊悚片洛杉矶杀青 威尔佩尔茨领衔三段故事进入后期</strong><span>简报之外的同日动态</span><div><a href="https://www.dianyingjie.com.cn/2026/1212/415847.shtml" target="_blank" rel="noopener">电影界 · 国际电影界 ↗</a></div></li><li><strong>Dennis Villeneuve 解释大胆的‘沙丘 3’选择,从让查拉梅特老化到改变赞达亚的故事情节,以及选定帕丁森扮演邦德:‘我认为教皇一定…</strong><span>简报之外的同日动态</span><div><a href="https://variety.com/2026/film/awards/denis-villeneuve-dune-3-robert-pattinson-james-bond-1236972528" target="_blank" rel="noopener">Variety · Film ↗</a></div></li><li><strong>Heartbreak High 的演员表示潜在的复选“不用担心”</strong><span>简报之外的同日动态</span><div><a href="https://deadline.com/2026/12/charlie-cox-potential-daredevil-recasting-doesnt-worry-me-1237248739" target="_blank" rel="noopener">Deadline · TV ↗</a></div></li><li><strong>&#x27;家族纽带&#x27; 重聚:梅雷迪斯·巴克斯特因&#x27;生病&#x27;缺席&#x27;NBC100&#x27;</strong><span>简报之外的同日动态</span><div><a href="https://variety.com/2026/tv/news/why-meredith-baxter-wasnt-in-family-ties-reunion-nbc100-1236972773" target="_blank" rel="noopener">Variety · TV ↗</a></div></li><li><strong>Himesh Patel 加入 Ari Aster 的电影《替罪羊》</strong><span>简报之外的同日动态</span><div><a href="https://deadline.com/2026/12/himesh-patel-joins-scapegoat-a24-1237247461" target="_blank" rel="noopener">Deadline · Film ↗</a></div></li><li><strong>&#x27;From&#x27; 完成了第五季也是最后一季的制作</strong><span>简报之外的同日动态</span><div><a href="https://variety.com/2026/tv/news/from-final-season-5-production-wrap-1236972577" target="_blank" rel="noopener">Variety · TV ↗</a></div></li><li><strong>德克斯工作室推进中韩合拍动画 两部与神同行翻拍已完成备案</strong><span>简报之外的同日动态</span><div><a href="https://www.dianyingjie.com.cn/2026/1212/415886.shtml" target="_blank" rel="noopener">电影界 · 国际电影界 ↗</a></div></li><li><strong>圣诞剧情片完成拍摄 格雷尔格拉默主演二〇二七年全球发行</strong><span>简报之外的同日动态</span><div><a href="https://www.dianyingjie.com.cn/2026/1212/415869.shtml" target="_blank" rel="noopener">电影界 · 国际电影界 ↗</a></div></li><li><strong>佛蒙特剧情片完成拍摄 陈冲周姓演员贾辛托携手母女撒骨灰</strong><span>简报之外的同日动态</span><div><a href="https://www.dianyingjie.com.cn/2026/1212/415848.shtml" target="_blank" rel="noopener">电影界 · 国际电影界 ↗</a></div></li><li><strong>&#x27;Bad Day&#x27; 评论:卡梅隆·迪亚兹在混乱的Netflix喜剧中失误</strong><span>简报之外的同日动态</span><div><a href="https://variety.com/2026/film/reviews/bad-day-review-cameron-diaz-1236972993" target="_blank" rel="noopener">Variety · Film ↗</a></div></li><li><strong>&#x27;首秀&#x27;, &#x27;墨水&#x27;, 乔治·迈克尔音乐会电影带领独立电影周末,迎接“沙丘日”- 特别预告</strong><span>简报之外的同日动态</span><div><a href="https://deadline.com/2026/12/indie-films-opening-the-debut-ink-george-michael-faith-tour-1237248525" target="_blank" rel="noopener">Deadline · Film ↗</a></div></li><li><strong>The Worst Movies of 2026</strong><span>简报之外的同日动态</span><div><a href="https://variety.com/lists/worst-movies-2026" target="_blank" rel="noopener">Variety · Film ↗</a></div></li><li><strong>Larry Karaszewski 和 Scott Alexander 讲述了他们在“反传记”领域的辉煌职业生涯:‘因为它们是真实的故事,越离奇…</strong><span>简报之外的同日动态</span><div><a href="https://variety.com/2026/film/news/larry-karaszewski-scott-alexander-screenwriters-press-club-1236972935" target="_blank" rel="noopener">Variety · TV ↗</a></div></li><li><strong>&#x27;家族纽带&#x27;的演员梅雷迪斯·贝克斯特因“生病”而缺席NBC100</strong><span>简报之外的同日动态</span><div><a href="https://deadline.com/2026/12/family-ties-meredith-baxter-missed-nbc100-ill-1237248863" target="_blank" rel="noopener">Deadline · TV ↗</a></div></li><li><strong>Heidi Klum “与‘黄蜂女孩’团队就凯莉·克拉克森的卡拉OK歌曲发生争执:‘我输了’”,</strong><span>简报之外的同日动态</span><div><a href="https://deadline.com/2026/12/melanie-lynskey-fought-yellowjackets-kelly-clarkson-karaoke-1237248829" target="_blank" rel="noopener">Deadline · TV ↗</a></div></li><li><strong>Dewan Sawa,Rico Nasty 加入了由《SLC Punk!》导演詹姆斯·梅伦迪诺执导的《汽油》(独家)</strong><span>简报之外的同日动态</span><div><a href="https://www.hollywoodreporter.com/movies/movie-news/devon-sawa-rico-nasty-gasoline-weezer-fishbone-merendino-1236775205" target="_blank" rel="noopener">The Hollywood Reporter · Movies ↗</a></div></li><li><strong>&#x27;Musk&#x27; 导演 Alex Gibney 谈论埃隆试图否认自己曾是 MAGA: “他是变色龙,他是诡计者”</strong><span>简报之外的同日动态</span><div><a href="https://deadline.com/2026/12/musk-documentary-director-alex-gibney-interview-1237248754" target="_blank" rel="noopener">Deadline · Film ↗</a></div></li><li><strong>Heidi 20 年来一直在创作音乐剧歌曲,并在《首秀》中为朱丽安·摩尔创作了大型音乐场景</strong><span>简报之外的同日动态</span><div><a href="https://variety.com/2026/film/features/jesse-eisenberg-the-debut-songs-julianne-moore-1236972911" target="_blank" rel="noopener">Variety · Film ↗</a></div></li><li><strong>&#x27;价格是对的&#x27;执行制作人约翰·奎恩预告周日的直播秀,并承诺Plinko会出现</strong><span>简报之外的同日动态</span><div><a href="https://deadline.com/2026/12/the-price-is-right-live-show-what-to-expect-1237248558" target="_blank" rel="noopener">Deadline · TV ↗</a></div></li><li><strong>&#x27;恶魔,警察,黑帮&#x27;(The Gangster, The Cop, The Devil):帕特里克·威尔森加入基努·里维斯与詹姆斯·温合作的新片…</strong><span>简报之外的同日动态</span><div><a href="https://www.hollywoodreporter.com/movies/movie-news/patrick-wilson-keanu-reeves-james-wan-1236775024" target="_blank" rel="noopener">The Hollywood Reporter · Movies ↗</a></div></li><li><strong>&#x27;珀西·杰克逊与奥林匹亚人&#x27;第三季终结篇中场景预告&#x27;迷宫之战&#x27;的转折</strong><span>简报之外的同日动态</span><div><a href="https://deadline.com/2026/12/percy-jackson-and-the-olympians-season-3-post-credit-scene-1237248568" target="_blank" rel="noopener">Deadline · TV ↗</a></div></li><li><strong>&#x27;今日&#x27;节目闯入者对克雷格·梅尔文进行种族歧视并认罪,面临监禁</strong><span>简报之外的同日动态</span><div><a href="https://variety.com/2026/tv/news/craig-melvin-today-show-attacker-guilty-hate-crime-1236972756" target="_blank" rel="noopener">Variety · TV ↗</a></div></li><li><strong>Athropic 的 Dario Amodei 谈《周六夜现场》中的 Jane Wickline 模仿: “如果你是公众人物,你就是公平的游戏对…</strong><span>简报之外的同日动态</span><div><a href="https://deadline.com/2026/12/anthropic-dario-amodei-snl-jane-wickline-impersonation-1237248651" target="_blank" rel="noopener">Deadline · TV ↗</a></div></li><li><strong>When Julie Andrews 的新纪录片由 R.J. Cutler 执导,揭示她生活中的“神话故事”</strong><span>简报之外的同日动态</span><div><a href="https://www.hollywoodreporter.com/movies/movie-news/new-julie-andrews-documentary-from-r-j-cutler-1236774931" target="_blank" rel="noopener">The Hollywood Reporter · Movies ↗</a></div></li><li><strong>Ike Barinholtz 谈在‘人工智能’中饰演埃隆·马斯克以及亿万富翁可能的回应:“一年后,我可能会在某个水下监狱里”</strong><span>简报之外的同日动态</span><div><a href="https://www.hollywoodreporter.com/movies/movie-news/ike-barinholtz-elon-musk-portrayal-artificial-response-1236774927" target="_blank" rel="noopener">The Hollywood Reporter · Movies ↗</a></div></li><li><strong>&#x27;纸虎&#x27;: 詹姆斯·格雷的剧本解构美国梦</strong><span>简报之外的同日动态</span><div><a href="https://deadline.com/2026/12/paper-tiger-script-james-gray-read-the-screenplay-1237247406" target="_blank" rel="noopener">Deadline · Film ↗</a></div></li><li><strong>&#x27;完美情侣&#x27; 第二季不会在Netflix上继续</strong><span>简报之外的同日动态</span><div><a href="https://variety.com/2026/tv/news/perfect-couple-season-2-scrapped-netflix-1236972750" target="_blank" rel="noopener">Variety · TV ↗</a></div></li><li><strong>&#x27;Werwulf&#x27; 艺术团队:为罗伯特·埃格斯打造13世纪的荒凉与情感世界和音乐配乐</strong><span>简报之外的同日动态</span><div><a href="https://variety.com/2026/artisans/news/werwulf-score-song-production-design-robert-eggers-1236972427" target="_blank" rel="noopener">Variety · Film ↗</a></div></li><li><strong>We Rise揭晓2027年研究员名单(独家)</strong><span>简报之外的同日动态</span><div><a href="https://variety.com/2026/film/news/rideback-rise-2027-fellows-1236972011" target="_blank" rel="noopener">Variety · TV ↗</a></div></li><li><strong>Bod Odenkirk 认为电影是治愈分裂的美国的解药</strong><span>简报之外的同日动态</span><div><a href="https://www.hollywoodreporter.com/movies/movie-news/bob-odenkirk-movies-antidote-divided-america-tribeca-lisboa-1236774988" target="_blank" rel="noopener">The Hollywood Reporter · Movies ↗</a></div></li><li><strong>Hollywood 税收抵免支持者将目光投向 2027 年,鸭子议会会议时间即将用完</strong><span>简报之外的同日动态</span><div><a href="https://variety.com/2026/film/news/hollywood-tax-credit-2027-lame-duck-congress-1236972646" target="_blank" rel="noopener">Variety · TV ↗</a></div></li><li><strong>&#x27;完美情侣&#x27;:Netflix 放弃了对悬疑系列第二季的计划</strong><span>简报之外的同日动态</span><div><a href="https://deadline.com/2026/12/the-perfect-couple-season-2-dead-netflix-1237247012" target="_blank" rel="noopener">Deadline · TV ↗</a></div></li><li><strong>Alejandro Monteverde 的《零年:耶稣的诞生》是一部关于耶稣第一次降临的历史剧情惊悚片。但别把它称为“基于信仰的”电影:“我不…</strong><span>简报之外的同日动态</span><div><a href="https://variety.com/2026/film/features/alejandro-monteverde-zero-ad-jesus-thriller-angel-studios-1236970678" target="_blank" rel="noopener">Variety · Film ↗</a></div></li><li><strong>&#x27;珀西·杰克逊与奥林匹亚人&#x27; 第三季的配乐</strong><span>简报之外的同日动态</span><div><a href="https://deadline.com/lists/percy-jackson-show-soundtrack-songs-all-seasons" target="_blank" rel="noopener">Deadline · TV ↗</a></div></li><li><strong>A娜索菲亚·罗伯和乔纳·豪尔-金将主演Netflix浪漫喜剧《意外坠入爱河》</strong><span>简报之外的同日动态</span><div><a href="https://deadline.com/2026/12/annasophia-robb-jonah-hauer-king-accidentally-in-love-1237247518" target="_blank" rel="noopener">Deadline · Film ↗</a></div></li><li><strong>&#x27;珀西·杰克逊与奥林匹亚人&#x27;第三季结局解析:所有迹象都指向某个神话迷宫</strong><span>简报之外的同日动态</span><div><a href="https://deadline.com/2026/12/percy-jackson-the-olympians-season-3-ending-explained-recap-1237247111" target="_blank" rel="noopener">Deadline · TV ↗</a></div></li><li><strong>Timothee Chalamet 与 Luca Guadagnino 合作,出演时代侦探故事电影《Five Decembers》</strong><span>简报之外的同日动态</span><div><a href="https://www.hollywoodreporter.com/movies/movie-news/timothee-chalamet-luca-guadagnino-five-decembers-1236773257" target="_blank" rel="noopener">The Hollywood Reporter · Movies ↗</a></div></li><li><strong>&#x27;ToeJam &amp; Earl&#x27; 电影:鲁迪·曼库索将执导亚马逊、斯蒂芬·库里和Story Kitchen的视频游戏改编电影(独家)</strong><span>简报之外的同日动态</span><div><a href="https://variety.com/2026/film/news/toejam-and-earl-movie-rudy-mancuso-direct-amazon-1236972621" target="_blank" rel="noopener">Variety · Film ↗</a></div></li><li><strong>&#x27;Kate Might Die&#x27; 的主演佐西亚·马梅特用一个词描述桑丹斯电影节的影片:&#x27;乳房&#x27;</strong><span>简报之外的同日动态</span><div><a href="https://www.hollywoodreporter.com/movies/movie-news/zosia-mamet-sundance-kate-might-die-1236774887" target="_blank" rel="noopener">The Hollywood Reporter · Movies ↗</a></div></li><li><strong>卡塔尔媒体城携手西瓜影业 联合开发面向全球观众全新片单</strong><span>简报之外的同日动态</span><div><a href="https://www.dianyingjie.com.cn/2026/1212/415860.shtml" target="_blank" rel="noopener">电影界 · 国际电影界 ↗</a></div></li><li><strong>Why Meredith Baxter 缺席‘Family Ties’ 在 ‘NBC100’ 的重聚</strong><span>低信息量线索</span><div><a href="https://www.hollywoodreporter.com/tv/tv-news/why-meredith-baxter-missed-family-ties-reunion-nbc100-1236775018" target="_blank" rel="noopener">查看原帖 ↗</a></div></li></ul></details></section>
+<a class="arch-link" href="../archive.html">
+  <div>
+    <div class="al-t">历史归档</div>
+    <div class="al-s">查看往期每日影视简报</div>
+  </div>
+</a>
+</div>
+<script data-player-ctl>
+/* 运行时降级：猫眼直链万一被封/失败，自动回退 B 站（页面生成时已备好 B 站 BV）。
+   无 B 站备选则提示「去 B 站看原片」。无需后端，纯前端兜底。 */
+window.__vFail = function (v) {
+  try {
+    var wrap = v.closest('.v-wrap');
+    if (!wrap) return;
+    var bv = v.getAttribute('data-bili-bvid');
+    var isMobile = window.matchMedia && window.matchMedia('(max-width:820px)').matches;
+    if (bv) {
+      if (isMobile) {
+        /* 手机端：B 站 iframe 内嵌必黑屏，降级为「在 B 站看预告」入口（与静态卡片一致） */
+        var a = document.createElement('a');
+        a.className = 'bili-jump';
+        a.href = 'https://www.bilibili.com/video/' + bv;
+        a.target = '_blank'; a.rel = 'noopener';
+        a.innerHTML = '<span class="bj-ico">&#9654;</span><span class="bj-t">在 B 站看预告</span>' +
+                      '<span class="bj-s">点击新窗口播放</span>';
+        wrap.innerHTML = ''; wrap.appendChild(a);
+      } else {
+        var f = document.createElement('iframe');
+        f.className = 'bili-embed';
+        f.src = 'https://player.bilibili.com/player.html?bvid=' + bv +
+                '&p=1&danmaku=0&high_quality=1&autoplay=0';
+        f.scrolling = 'no'; f.frameBorder = '0'; f.allowFullscreen = true;
+        wrap.innerHTML = ''; wrap.appendChild(f);
+      }
+    } else {
+      var url = v.getAttribute('data-bili-url') || '';
+      wrap.innerHTML = '<div class="v-fallback">猫眼视频暂不可用' +
+        (url ? ' · <a href="' + url + '" target="_blank" rel="noopener">去 B 站看原片</a>' : '') +
+        '</div>';
+    }
+    wrap.classList.add('v-degraded');
+  } catch (e) {}
+};
+
+/* 收起即停核心：交给原生 details —— 折叠即不可见，浏览器自动停止不可见的
+   iframe / video，无需卸载 src。这段脚本只额外做「展开新卡片时暂停其他视频」。 */
+(function () {
+  function vids(root) { return root.querySelectorAll('.v-wrap video'); }
+  document.addEventListener('toggle', function (e) {
+    var d = e.target;
+    if (!d || d.tagName !== 'DETAILS') return;
+    if (d.open) {
+      /* 展开某卡片时，把其他卡片里正在响的原生视频按停，避免多路声音叠一起 */
+      document.querySelectorAll('details').forEach(function (o) {
+        if (o !== d) vids(o).forEach(function (v) { try { v.pause(); } catch (x) {} });
+      });
+    }
+  }, true);
+})();
+</script>
+<script data-autoupdate>
+/* 旧页面自愈：页面内嵌日期 vs 手机系统日期。页面比今天旧 → 强制重新拉。
+   节流规则：同一个"旧日期"下，每小时最多重试一次（key 里带小时）。
+   —— 这样早上 10:30 打开（那时今天这期还没出）刷一次没变化，11 点后会再刷一次拿到新的，
+      而不是像 v2 那样死等到 11 点才动。凌晨 0-6 点肯定没新内容，不白刷。 */
+(function () {
+  var m = document.title.match(/(\d{4}-\d{2}-\d{2})/);
+  if (!m) return;
+  var pageDate = m[1];
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function check() {
+    if (pageDate >= todayStr()) return;          /* 页面是今天或更新 → 正常，不动 */
+    var d = new Date();
+    if (d.getHours() < 6) return;                /* 凌晨没新内容，别白刷 */
+    var key = '__briefReloadedH_' + pageDate + '_' + d.getHours();  /* 每小时最多一次 */
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, '1');
+    } catch (e) {}
+    var base = location.href.split('#')[0].split('?')[0];
+    location.replace(base + '?v=' + Date.now());
+  }
+  check();
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') check();
+  });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) check(); });
+  setInterval(check, 5 * 60 * 1000);
+})();
+</script>
+<script>
+/* 市场导航高亮：纯增强，失效时 chip 仍可点击跳转 */
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('#mnav a'));
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  var obs = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (a) {
+        a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id);
+      });
+    });
+  }, { rootMargin: '-100px 0px -70% 0px' });
+  links.forEach(function (a) {
+    var t = document.querySelector(a.getAttribute('href'));
+    if (t) obs.observe(t);
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var fill = document.getElementById('rprogFill');
+  if(!fill) return;
+  function upd(){
+    var d = document.documentElement;
+    var max = d.scrollHeight - d.clientHeight;
+    var y = d.scrollTop || document.body.scrollTop || 0;
+    var p = max > 0 ? y / max : 0;
+    if(p < 0) p = 0; if(p > 1) p = 1;
+    fill.style.width = (p * 100).toFixed(1) + '%';
+  }
+  window.addEventListener('scroll', upd, {passive:true});
+  window.addEventListener('resize', upd);
+  upd();
+})();
+</script>
+
+<script data-sw-reg>
+/* 只在「本机确实有旧缓存或装过旧 SW」时，才注册自毁版 Service Worker 去清场。
+   清完之后 caches 为空、registration 为空，这里就再也不会重复注册，不会循环。 */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  var regP = navigator.serviceWorker.getRegistration
+    ? navigator.serviceWorker.getRegistration().catch(function () { return null; })
+    : Promise.resolve(null);
+  var keyP = (window.caches && caches.keys)
+    ? caches.keys().catch(function () { return []; })
+    : Promise.resolve([]);
+  Promise.all([regP, keyP]).then(function (r) {
+    var hasOld = !!r[0] || !!navigator.serviceWorker.controller || (r[1] && r[1].length > 0);
+    if (hasOld) { navigator.serviceWorker.register('sw.js').catch(function () {}); }
+  }).catch(function () {});
+})();
+</script>
+
+
+<style data-brief-shell>
+/* 正式版信息密度：完整保留、默认扫读、按需展开。 */
+.brief-overview{margin:0 18px 20px;padding:12px 0 14px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.brief-overview__top{display:flex;gap:8px;align-items:baseline;justify-content:space-between}
+.brief-overview__title{font:900 12px/1 var(--mono);letter-spacing:.08em;color:var(--ink)}
+.brief-overview__total{font:900 11px/1 var(--mono);color:var(--red);white-space:nowrap}
+.brief-overview__chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.brief-overview__chip{display:inline-flex;gap:5px;align-items:center;border:1px solid var(--ink);padding:5px 7px 4px;background:rgba(255,255,255,.42);font:750 10px/1 var(--mono);letter-spacing:.03em;color:var(--ink)}
+.brief-overview__chip b{font-weight:900;color:var(--blue)}
+/* 默认只呈现判断所需的信息；长摘要留在展开层，完整信源从不删除。 */
+.row > summary{padding:12px 16px 13px}
+.r-line{min-height:18px;gap:5px;padding-right:20px}
+.r-new{display:none}
+.r-cred{margin-left:0;order:3}
+.r-title{margin-top:7px;font-size:19px;line-height:1.18}
+.r-lead{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:4px;font-size:12.8px;line-height:1.5}
+.r-src{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;margin-top:7px}
+.r-mat{display:inline-flex;margin-top:8px}
+.row-media > summary{padding:12px 16px 13px}
+.r-media-body{gap:10px;margin-top:8px}
+.r-thumb{width:58px;height:84px;border-color:var(--ink);background:var(--deep)}
+.r-thumb.is-missing{display:none}
+.poster-placeholder{width:58px;height:84px;flex:0 0 auto;display:grid;place-items:end start;padding:7px;background:var(--deep);border:1px solid var(--ink);color:var(--ink);font:900 20px/.8 var(--mono);letter-spacing:-.1em}
+.source-media{margin:11px 0 0;border:1px solid var(--ink);background:var(--deep)}
+.source-media a{display:block;background:var(--ink)}
+.source-media img{display:block;width:100%;max-height:440px;object-fit:contain;background:var(--ink)}
+.source-media figcaption{padding:7px 9px;font:750 10px/1.4 var(--mono);color:var(--ink-3);letter-spacing:.04em}
+.media-empty{margin-top:11px;border:1px dashed var(--ink);padding:10px 11px;display:flex;flex-direction:column;gap:4px;background:rgba(255,255,255,.38)}
+.media-empty strong{font:850 11px/1.2 var(--mono);color:var(--ink)}
+.media-empty span{font-size:11.5px;line-height:1.5;color:var(--ink-3)}
+.media-shelf{margin-top:10px;border-top:4px solid var(--ink)}
+.media-shelf > .row{border-right:0}
+.row-media .r-title{font-size:18px}
+.row-media .r-lead{-webkit-line-clamp:3}
+.row-media .r-src{margin-top:6px}
+.r-det{background:rgba(255,255,255,.30);padding-bottom:18px}
+@media (min-width:700px){
+  :root{--maxw:920px}
+  .market .mk-head{grid-template-columns:72px 1fr auto;min-height:84px}
+  .feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .feed > .row{height:100%;border-right:1px solid var(--ink)}
+  .feed > .row:nth-child(even){border-right:0}
+  .feed > .row:last-child:nth-child(odd){grid-column:span 2;border-right:0}
+  .feed > .media-shelf{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .media-shelf > .feed-keep-label{grid-column:1/-1}
+  .media-shelf > .row:nth-child(even){border-left:1px solid var(--ink)}
+}
+</style>
+<script data-brief-shell>
+/* 从页面真实 DOM 计算总览，不依赖 LLM 写死数字，因此每日内容变动也不会失真。 */
+(function () {
+  function ready(fn) { document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn) : fn(); }
+  ready(function () {
+    var status = document.querySelector('.status');
+    if (!status || document.querySelector('.brief-overview')) return;
+    var markets = Array.prototype.slice.call(document.querySelectorAll('.market'));
+    var total = document.querySelectorAll('.market details.row').length;
+    var box = document.createElement('section');
+    box.className = 'brief-overview'; box.setAttribute('aria-label', '本期总览');
+    var chips = markets.map(function (market) {
+      var name = market.getAttribute('aria-label') || '其他';
+      var n = market.querySelectorAll('details.row').length;
+      return '<a class="brief-overview__chip" href="#' + (market.id || '') + '">' + name + ' <b>' + n + '</b></a>';
+    }).join('');
+    box.innerHTML = '<div class="brief-overview__top"><span class="brief-overview__title">今日提要</span><span class="brief-overview__total">' + total + ' 组</span></div>' +
+      '<nav class="brief-overview__chips" aria-label="按地区定位">' + chips + '</nav>';
+    status.insertAdjacentElement('afterend', box);
+    document.querySelectorAll('.r-thumb').forEach(function (img) {
+      function fallback() {
+        if (img.dataset.fallbackDone) return;
+        img.dataset.fallbackDone = '1'; img.classList.add('is-missing');
+        var ph = document.createElement('span'); ph.className = 'poster-placeholder'; ph.setAttribute('aria-label', '暂无海报'); ph.textContent = 'FILM';
+        img.insertAdjacentElement('afterend', ph);
+      }
+      if (img.complete && !img.naturalWidth) fallback();
+      img.addEventListener('error', fallback, {once:true});
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
